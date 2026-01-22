@@ -1,0 +1,169 @@
+\documentclass[a4paper,11pt]{article}
+
+% ==== PAQUETES BÁSICOS ====
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}\usepackage[a4paper, margin=3cm]{geometry}
+
+
+
+% ==== TU PAQUETE DE TEOREMAS ====
+\usepackage{uni-theorems}
+% Opcional (comentado): activa el tema/claro/oscuro y fondo de página
+% \UniUseLight    % tema claro (por defecto)
+% \UniUseDark     % tema oscuro
+% \UniPage        % aplica fondo/texto del tema
+% \UniInitFancy   % pie de página con número coloreado
+
+% ==== CONFIGURACIÓN DE HIPERENLACES ====
+\hypersetup{
+  colorlinks = true,
+  linkcolor = blue,
+  citecolor = teal,
+  urlcolor = magenta
+}
+
+% ==== METADATOS ====
+\title{Cuántica I: Boletín 6}
+\author{Martín Alberto Häderli Revuelta}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+El ejercicio nos pide calcular $\langle x^2 \rangle$ de la función de onda $\psi(x,t)=c_0\psi_0(x)e^{\frac{-i E_0 t}{\hbar}}+c_2\psi_2(x)e^{\frac{-i E_2 t}{\hbar} } $:
+
+
+\begin{exe}
+\label{exe:entregable-1}
+$$
+\langle x^2 \rangle (t)= \int_{-\infty}^{\infty}\psi^*x^2 \psi\,dx
+$$
+
+$$
+= \int_{-\infty}^{\infty}(c_0^*\psi_0^*(x)e^{\frac{i E_0 t}{\hbar}}+c_2^*\psi_2^*(x)e^{\frac{i E_2 t}{\hbar} })x^2 (c_0\psi_0(x)e^{\frac{-i E_0 t}{\hbar}}+c_2\psi_2(x)e^{\frac{-i E_2 t}{\hbar} })\,dx
+$$
+
+$$
+=\int_{-\infty}^{\infty}(c_0^*\psi_0^*(x)e^{\frac{i E_0 t}{\hbar}}x^2 c_0\psi_0(x)e^{\frac{-i E_0 t}{\hbar}})+(c_2^*\psi_2^*(x)e^{\frac{i E_2 t}{\hbar} }x^2c_2\psi_2(x)e^{\frac{-i E_2 t}{\hbar} })\,dx
+$$
+
+$$
++\int_{-\infty}^{\infty}(c_0^*\psi_0^*(x)e^{\frac{i E_0 t}{\hbar}}x^2c_2\psi_2(x)e^{\frac{-i E_2 t}{\hbar} } )+(c_2^*\psi_2^*(x)e^{\frac{i E_2 t}{\hbar} }x^2c_0\psi_0(x)e^{\frac{-i E_0 t}{\hbar}})\,dx
+$$
+
+$$
+=\underbrace{\int_{-\infty}^{\infty}x^2 \left\lvert c_0 \right\rvert^2 \left\lvert \psi_0(x) \right\rvert^2\,dx}_{I_0} + \underbrace{\int_{-\infty}^{\infty}x^2 \left\lvert c_2 \right\rvert^2 \left\lvert \psi_2(x) \right\rvert^2\,dx 
+}_{I_1}$$
+
+$$
++\underbrace{\int_{-\infty}^{\infty}(c_0^*\psi_0^*(x)e^{\frac{i E_0 t}{\hbar}}x^2c_2\psi_2(x)e^{\frac{-i E_2 t}{\hbar} } )}_{I_2}+\underbrace{(c_2^*\psi_2^*(x)e^{\frac{i E_2 t}{\hbar} }x^2c_0\psi_0(x)e^{\frac{-i E_0 t}{\hbar}})}_{I_3}\,dx
+$$
+
+A continuación, sustituiremos en las dos primeras integrales usando la relación entre las autofunciones del oscilador armónico (reales) y los polinomios de Hermite:
+
+\begin{equation}
+\label{eq:entregable-autofunciones}
+\psi_n(x)= \frac{1}{\sqrt{2^n n!}} \left(\frac{m \omega}{\pi \hbar}\right)^{\frac{1}{4}} e^{-\frac{m \omega}{2\hbar}x^{2} } H_n(\sqrt{\frac{m \omega}{\hbar}}x)  
+\end{equation}
+Si reemplazamos en las dos integrales y hacemos el cambio $y=\sqrt{\frac{m w}{\hbar} } x$ obtenemos que:
+
+\begin{equation}
+I_i = |c_i|^2 \frac{1}{2^n n!} \left(\frac{m w}{\pi \hbar }  \right)^\frac{1}{2}*\left(\frac{\hbar}{m w}\right)^{3/2}\int_{-\infty}^{\infty} y^2 e^{-y^2} H_i^2(y) \, \mathrm{d}y,
+\end{equation}
+
+
+Ahora, utilizaremos la propiedad recursiva de los polinomios de Hermite y la propiedad de ortogonalidad:
+\begin{equation}
+\label{eq:entregable-Hermite}
+yH_n(y)= \frac{1}{2} H_{n+1}(y)+nH_{n-1}(y)
+\end{equation}
+
+\begin{equation}
+\label{eq:entregable-ortogonalidad}
+\int_{-\infty}^{\infty} e^{-y^2}H_m*H_n \, dy=\sqrt{pi}\cdot 2^m \cdot m!\cdot\delta_{nm}
+\end{equation}
+Que una vez aplicado a $I_i$ nos queda en:
+$$
+I_i= |c_i|^2\frac{1}{2^i i!} \left(\frac{m w}{\pi \hbar }  \right)^\frac{1}{2} \left(\frac{\hbar}{m w}\right)^{3/2}\int_{-\infty}^{\infty} y^2 e^{-y^2} H_i^2(y) \, \mathrm{d}y
+$$
+$$
+=|c_i|^2\frac{1}{2^i i!} \left(\frac{m w}{\pi \hbar }  \right)^\frac{1}{2} \left(\frac{\hbar}{m w}\right)^{3/2}\int_{-\infty}^{\infty} e^{-y^2} \left(\frac{1}{2}H_{i+1}(y)+iH_{i-1}(y)\right)^2   \, \mathrm{d}y
+$$
+No obstante, por la propiedad de ortogonalidad de los polinomios de Hermite, los términos cruzados se anulan y por tanto solo queda:
+$$
+\int_{-\infty}^{\infty} e^{-y^2}\frac{1}{4}H_{i+1}^2(y)  \, \mathrm{d}y+\int_{-\infty}^{\infty} e^{-y^2} i^2H_{i-1}^2(y) \, \mathrm{d}y=
+$$
+$$
+\frac{1}{4}\cdot  2^{i+1}\sqrt{\pi} \cdot (i+1)!+i^2\cdot 2^{i-1} \sqrt{\pi} 
+$$
+
+Finalmente:
+$$
+I_i=|c_i|^2\frac{1}{2^i i!} \left(\frac{m w}{\pi \hbar }  \right)^\frac{1}{2} \left(\frac{\hbar}{m w}\right)^{3/2}(\frac{1}{4}\cdot 2^{i+1}\sqrt{\pi} \cdot (i+1)!+i^2\cdot 2^{i-1}\sqrt{\pi} )
+$$
+Que tomando los valores $i=0 , 2$ queda en:
+\begin{equation}
+\label{eq:entregable-I_0}
+I_0=|c_0|^2\frac{1}{2^0 0!} \left(\frac{m w}{\pi \hbar }  \right)^\frac{1}{2} \left(\frac{\hbar}{m w}\right)^{3/2}(\frac{1}{4}\cdot 2\sqrt{\pi} )=\frac{1}{2} |c_0|^2 \left(\frac{\hbar}{m w}\right)
+\end{equation}
+
+\begin{equation}
+\label{eq:entregable-I_1}
+I_1=|c_2|^2\frac{1}{2^2 2!} \left(\frac{m w}{\pi \hbar }  \right)^\frac{1}{2} \left(\frac{\hbar}{m w}\right)^{3/2}(\frac{1}{4}\cdot 2^{2+1}\sqrt{\pi}\cdot  (2+1)!+2^2\cdot 2^{2-1}\sqrt{\pi} )=\frac{20}{8} |c_2|^2  \left(\frac{\hbar}{m w}\right)
+\end{equation}
+
+Centrémonos entonces en las otras dos integrales:
+
+$$
+\int_{-\infty}^{\infty}(c_0^*\psi_0^*(x)e^{\frac{i E_0 t}{\hbar}}x^2c_2\psi_2(x)e^{\frac{-i E_2 t}{\hbar} } )+(c_2^*\psi_2^*(x)e^{\frac{i E_2 t}{\hbar} }x^2c_0\psi_0(x)e^{\frac{-i E_0 t}{\hbar}})\,dx
+$$
+Resultando la primera en:
+$$
+\int_{-\infty}^{\infty}(c_0^*\psi_0^*(x)e^{\frac{i E_0 t}{\hbar}}x^2c_2\psi_2(x)e^{\frac{-i E_2 t}{\hbar} } )\, dx=c_0^*c_2e^{\frac{i(E_0-E_2 )t}{\hbar}} \int_{-\infty}^{\infty}(\psi_0^*(x)x^2\psi_2(x))\, dx
+$$
+De nuevo, haciendo el cambio introducido en (2) llegamos a:
+$$
+\int_{-\infty}^{\infty}(\psi_0^*(x)x^2\psi_2(x))\, dx= \frac{1}{\sqrt{8}}\left(\frac{m \omega}{\pi \hbar}\right)^{\frac{1}{2}}\left(\frac{\hbar}{m w}\right)^{3/2}\int_{-\infty}^{\infty}y^2 e^{-y^2} H_0(y)H_2(y) \, dy
+$$
+Y siguiendo el procedimiento anterior, utilizamos la propiedad (3) para $H_0$ y $H_2$:
+$$
+\int_{-\infty}^{\infty}y^2 e^{-y^2} H_0(y)H_2(y) \, dy=\int_{-\infty}^{\infty} e^{-y^2}(\frac{1}{2}H_3(y)+2H_1(y))(\frac{1}{2} H_1(y)) \, dy=
+$$
+$$
+\int_{-\infty}^{\infty} e^{-y^2}(2H_1(y)+ \frac{1}{2} H_1(y)) \, dy=2 \sqrt{\pi}
+$$
+Por lo que la integral $I_2$ queda así:
+$$
+\int_{-\infty}^{\infty}(c_0^*\psi_0^*(x)e^{\frac{i E_0 t}{\hbar}}x^2c_2\psi_2(x)e^{\frac{-i E_2 t}{\hbar} } )\, dx=c_0^*c_2e^{\frac{i(E_0-E_2 )t}{\hbar}} \frac{1}{\sqrt{8}}\left(\frac{m \omega}{\pi \hbar}\right)^{\frac{1}{2}}\sqrt{\left(\frac{\hbar}{m w}\right)^{3}}2\sqrt{\pi} 
+$$
+Simplificando:
+\begin{equation}
+\label{eq:entregable-i_2}
+I_2=\sqrt{\frac{1}{2} } \cdot c_0^*c_2e^{\frac{i(E_0-E_2 )t}{\hbar}} \left(\frac{\hbar}{m w}\right)
+\end{equation}
+De igual forma, al ser las funciones de onda reales, el resultado para $I_3$ sería análogo:
+\begin{equation}
+\label{eq:entregable-i_2}
+I_3=\sqrt{\frac{1}{2} } \cdot c_2^*c_0e^{-\frac{i(E_0-E_2 )t}{\hbar}} \left(\frac{\hbar}{m w}\right)
+\end{equation}
+
+\end{exe}
+
+Como segundo apartado nos piden demostrar que si los coeficientes son reales, entonces el valor medio de la posición al cuadrado oscila con determinada frecuencia $\omega = \frac{E_2-E_0}{\hbar} $
+\begin{exe}
+\label{exe:entregable-b}
+Si $c_0$ y $c_2$ son reales, entonces $c_i=c_i^* $. Consecuentemente, podremos sumar las integrales $I_2+I_3$ de tal forma que podemos escribirlo como:
+
+
+$$
+\langle x^2 \rangle (t)=I_0 +I_1+A\cos\left(\frac{(E_2-E_0)t}{\hbar}\right) 
+$$
+Donde vemos que el V.M del cuadrado de la posición oscila con frecuencia $\omega = \frac{E_2-E_0}{\hbar} $ entorno a un valor $I_0+I_1$.
+\end{exe}
+\end{document}

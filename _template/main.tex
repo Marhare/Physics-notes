@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{article}
+
+% =====================
+% Paquetes básicos
+% =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{cleveref}
+
+% =====================
+% Estilo propio
+% =====================
+\usepackage{uni-theorems}
+
+% =====================
+% Bibliografía
+% =====================
+\usepackage[
+  backend=biber,
+  style=alphabetic,
+  sorting=nyt
+]{biblatex}
+\addbibresource{refs.bib}
+
+% =====================
+% Metadata
+% =====================
+\title{Asignatura}
+\author{Martín Alberto Häderli Revuelta}
+\date{\today}
+
+% =====================
+% Documento
+% =====================
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+% =====================
+% Capítulos
+% =====================
+% Usa chapters/ solo si el documento crece.
+% Si no, escribe directamente aquí.
+
+% \input{chapters/intro}
+% \input{chapters/tema1}
+
+\section{Introducción}
+Texto de ejemplo.
+
+\section{Ejemplo con figura}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\linewidth]{images/example}
+  \caption{Ejemplo de figura.}
+  \label{fig:example}
+\end{figure}
+
+\section{Ejemplo con referencia}
+Como se ve en la \cref{fig:example}.
+
+% =====================
+% Bibliografía
+% =====================
+\printbibliography
+
+\end{document}

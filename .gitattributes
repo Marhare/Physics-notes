@@ -1,0 +1,8 @@
+# Default: keep LF in repo
+* text=auto eol=lf
+
+# Binary files
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary

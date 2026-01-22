@@ -1,0 +1,419 @@
+% ============================================================
+% uni-theorems.sty — AMSTHM + MDFRAMED, parámetros por sección
+% ============================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{uni-theorems}[2025/11/08 Theorem boxes, grouped params]
+
+% --------- Dependencias
+\RequirePackage{amsthm}
+\RequirePackage[framemethod=tikz]{mdframed} % bordes/colores robustos
+\RequirePackage{xcolor}
+\RequirePackage{etoolbox}                   % \AtBeginEnvironment
+\RequirePackage{fancyhdr}
+
+
+
+
+
+
+
+% ============================================================
+% 0) PALETA GLOBAL + MODO CLARO/OSCURO
+% ============================================================
+\newif\ifunidarktheme
+\unidarkthemefalse % ← por defecto CLARO (cámbialo a \unidarkthemetrue si prefieres osc.)
+% Paleta de página (fondo/texto)
+% ======= Página (claro)
+\definecolor{PageBgLight}{HTML}{FFFFFF}
+\definecolor{PageInkLight}{HTML}{1F2326}
+
+% ======= THEOREM (teal)
+\definecolor{ThmFrameLight}{HTML}{1F7A8C}
+\definecolor{ThmBackLight}{HTML}{E8F6F9}
+\definecolor{ThmHeadLight}{HTML}{0F4C5C}
+\definecolor{ThmBodyLight}{HTML}{0E3E49}
+
+% ======= DEFINITION (oro/ámbar suave)
+\definecolor{DefFrameLight}{HTML}{C28E0E}
+\definecolor{DefBackLight}{HTML}{FFF6D8}
+\definecolor{DefHeadLight}{HTML}{7A5B00}
+\definecolor{DefBodyLight}{HTML}{5C4300}
+
+% ======= REMARK/EXAMPLE (pizarra neutra)
+\definecolor{RemFrameLight}{HTML}{6B7280}
+\definecolor{RemBackLight}{HTML}{F5F7FA}
+\definecolor{RemHeadLight}{HTML}{374151}
+\definecolor{RemBodyLight}{HTML}{1F2937}
+
+% ======= PROOF (índigo)
+\definecolor{PrfFrameLight}{HTML}{4F46E5}
+\definecolor{PrfBackLight}{HTML}{EEF2FF}
+\definecolor{PrfHeadLight}{HTML}{3730A3}
+\definecolor{PrfBodyLight}{HTML}{111827}
+\definecolor{PrfQEDLight}{HTML}{8B5CF6}
+
+
+% ======= Página (oscuro)
+\definecolor{PageBgDark}{HTML}{1B1E20}
+\definecolor{PageInkDark}{HTML}{F3F4F6}
+
+% ======= THEOREM (rosa)
+\definecolor{ThmFrameDark}{HTML}{FF7A9C} % borde
+\definecolor{ThmBackDark}{HTML}{2A2126}  % fondo caja
+\definecolor{ThmHeadDark}{HTML}{FFD1DC}  % cabecera
+\definecolor{ThmBodyDark}{HTML}{FFE6EC}  % texto
+
+% ======= DEFINITION (coral/melocotón)
+\definecolor{DefFrameDark}{HTML}{FF9166}
+\definecolor{DefBackDark}{HTML}{2A201C}
+\definecolor{DefHeadDark}{HTML}{FFD6C7}
+\definecolor{DefBodyDark}{HTML}{FFEAE2}
+
+% ======= REMARK/EXAMPLE (malva)
+\definecolor{RemFrameDark}{HTML}{C79AD1}
+\definecolor{RemBackDark}{HTML}{251F27}
+\definecolor{RemHeadDark}{HTML}{EED6F3}
+\definecolor{RemBodyDark}{HTML}{F6ECFA}
+
+% ======= PROOF (rosa-gris neutro)
+\definecolor{PrfFrameDark}{HTML}{A77B95}
+\definecolor{PrfBackDark}{HTML}{231F22}
+\definecolor{PrfHeadDark}{HTML}{F2D2E3}
+\definecolor{PrfBodyDark}{HTML}{F8ECF3}
+\definecolor{PrfQEDDark}{HTML}{FF7A9C}  % símbolo QED a juego
+
+% ---------- Mapeo activo (cambia nombres “ThmFrame”, etc. según el tema)
+\newcommand{\Uni@ApplyTheme}{%
+  \ifunidarktheme
+    \colorlet{ThmFrame}{ThmFrameDark}
+    \colorlet{ThmBack}{ThmBackDark}
+    \colorlet{ThmHead}{ThmHeadDark}
+    \colorlet{ThmBody}{ThmBodyDark}
+    \colorlet{DefFrame}{DefFrameDark}
+    \colorlet{DefBack}{DefBackDark}
+    \colorlet{DefHead}{DefHeadDark}
+    \colorlet{DefBody}{DefBodyDark}
+    \colorlet{RemFrame}{RemFrameDark}
+    \colorlet{RemBack}{RemBackDark}
+    \colorlet{RemHead}{RemHeadDark}
+    \colorlet{RemBody}{RemBodyDark}
+    \colorlet{PrfFrame}{PrfFrameDark}
+    \colorlet{PrfBack}{PrfBackDark}
+    \colorlet{PrfHead}{PrfHeadDark}
+    \colorlet{PrfBody}{PrfBodyDark}
+    \colorlet{PrfQED}{PrfQEDDark}
+    \colorlet{UniPageBg}{PageBgDark}
+    \colorlet{UniPageInk}{PageInkDark}
+  \else
+    \colorlet{ThmFrame}{ThmFrameLight}
+    \colorlet{ThmBack}{ThmBackLight}
+    \colorlet{ThmHead}{ThmHeadLight}
+    \colorlet{ThmBody}{ThmBodyLight}
+    \colorlet{DefFrame}{DefFrameLight}
+    \colorlet{DefBack}{DefBackLight}
+    \colorlet{DefHead}{DefHeadLight}
+    \colorlet{DefBody}{DefBodyLight}
+    \colorlet{RemFrame}{RemFrameLight}
+    \colorlet{RemBack}{RemBackLight}
+    \colorlet{RemHead}{RemHeadLight}
+    \colorlet{RemBody}{RemBodyLight}
+    \colorlet{PrfFrame}{PrfFrameLight}
+    \colorlet{PrfBack}{PrfBackLight}
+    \colorlet{PrfHead}{PrfHeadLight}
+    \colorlet{PrfBody}{PrfBodyLight}
+    \colorlet{PrfQED}{PrfQEDLight}
+    \colorlet{UniPageBg}{PageBgLight}
+    \colorlet{UniPageInk}{PageInkLight}
+  \fi
+}
+\Uni@ApplyTheme
+
+% ---------- API de usuario
+\newcommand{\UniUseDark}{\unidarkthemetrue\Uni@ApplyTheme}
+\newcommand{\UniUseLight}{\unidarkthemefalse\Uni@ApplyTheme}
+\newcommand{\UniPage}{\pagecolor{UniPageBg}\color{UniPageInk}} % aplica fondo/texto del tema
+
+
+
+
+% --- Inicializar fancyhdr (una vez) y colorear número de página según el tema ---
+\newcommand{\UniInitFancy}{%
+  \pagestyle{fancy}%
+  \fancyhf{}% ← quita esta línea si ya tienes cabeceras/pies propios
+  \fancyfoot[C]{\textcolor{UniPageInk}{\thepage}}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+  \fancypagestyle{plain}{%
+    \fancyhf{}%
+    \fancyfoot[C]{\textcolor{UniPageInk}{\thepage}}%
+    \renewcommand{\headrulewidth}{0pt}%
+    \renewcommand{\footrulewidth}{0pt}%
+  }%
+}
+
+% --- Recolorear el número de página según el tema (sin '@') ---
+\newcommand{\UniColorPageNumber}{%
+  \fancyfoot[C]{\textcolor{UniPageInk}{\thepage}}%
+  \fancypagestyle{plain}{%
+    \fancyhf{}%
+    \fancyfoot[C]{\textcolor{UniPageInk}{\thepage}}%
+    \renewcommand{\headrulewidth}{0pt}%
+    \renewcommand{\footrulewidth}{0pt}%
+  }%
+}
+
+% ========= API simple para encabezado y pie =========
+% Colorea automáticamente con el color activo del tema (UniPageInk)
+
+% Borra/define encabezado (L,C,R)
+
+\newcommand{\UniClearHeader}{\fancyhead{}}
+\newcommand{\UniSetHeader}[3]{%
+  \UniClearHeader
+  \fancyhead[L]{\textcolor{UniPageInk}{#1}}%
+  \fancyhead[C]{\textcolor{UniPageInk}{#2}}%
+  \fancyhead[R]{\textcolor{UniPageInk}{#3}}%
+}
+
+% Borra/define pie (L,C,R)
+\newcommand{\UniClearFooter}{\fancyfoot{}}
+\newcommand{\UniSetFooter}[3]{%
+  \UniClearFooter
+  \fancyfoot[L]{\textcolor{UniPageInk}{#1}}%
+  \fancyfoot[C]{\textcolor{UniPageInk}{#2}}%
+  \fancyfoot[R]{\textcolor{UniPageInk}{#3}}%
+}
+
+% Línea de regla en cabecera/pie
+\newcommand{\UniHeadRule}[1]{\renewcommand{\headrulewidth}{#1}} % p.ej. 0.4pt o 0pt
+\newcommand{\UniFootRule}[1]{\renewcommand{\footrulewidth}{#1}}
+
+
+%====== Soporte de "marks" para poner el título de sección/subsección en el header ======
+% Nota: en 'article', \rightmark lleva la última \section; \leftmark se usa con 'book'/'report' para capítulos.
+\makeatletter
+\newcommand{\UniUseSectionRightmark}{%
+  \renewcommand{\sectionmark}[1]{\markright{\thesection\quad ##1}}%
+  \renewcommand{\subsectionmark}[1]{\markright{\thesubsection\quad ##1}}% (opcional)
+}
+\makeatother
+
+% Header "típico": izq nombre, centro sección, dcha página
+\newcommand{\UniHeaderClassic}[1][EHC]{%
+  \UniUseSectionRightmark
+  \UniSetHeader{#1}{\nouppercase{\rightmark}}{\thepage}%
+}
+
+% Mover nº de página del pie al encabezado (y limpiar el pie)
+\newcommand{\UniMovePageNumberToHeader}[1][R]{%
+  \UniClearFooter
+  \ifdefstring{#1}{L}{\fancyhead[L]{\textcolor{UniPageInk}{\thepage}}}{}%
+  \ifdefstring{#1}{C}{\fancyhead[C]{\textcolor{UniPageInk}{\thepage}}}{}%
+  \ifdefstring{#1}{R}{\fancyhead[R]{\textcolor{UniPageInk}{\thepage}}}{}%
+}
+
+
+\renewcommand{\UniPage}{%
+  \pagecolor{UniPageBg}\color{UniPageInk}%
+  \UniColorPageNumber
+}
+
+% --- Forzar SIN encabezado en la portada (mantiene nº de página en el pie) ---
+\makeatletter
+\AtBeginDocument{%
+  \@ifundefined{maketitle}{}{%
+    % Inserta \thispagestyle{plain} al comienzo de \maketitle
+    \pretocmd{\maketitle}{\thispagestyle{plain}}{}{}
+  }%
+}
+\makeatother
+
+
+
+
+
+
+% ============================================================
+% 1) SECCIÓN: TEOREMA (thm, prp, cor, lem)
+%    — Todos los parámetros juntos —
+% ============================================================
+% 1.a) Estilo de cabecera (amsthm)
+\newtheoremstyle{thmStyle}%
+  {6pt}{6pt}%      Space above/below
+  {\itshape}%      Body font
+  {}%              Indent
+  {\color{ThmHead}\bfseries\scshape}% Head font (color + peso + small caps)
+  {.}%             Punctuation after head
+  {0.5em}%         Space after head
+  {\thmname{#1}\ \thmnumber{#2}\thmnote{ (#3)}}
+
+\theoremstyle{thmStyle}
+
+% 1.b) Entornos y numeración
+\newtheorem{thm}{Theorem}[section]
+\newtheorem*{thm*}{Theorem}
+
+\newtheorem{prp}[thm]{Proposition}
+\newtheorem*{prp*}{Proposition}
+
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem*{cor*}{Corollary}
+
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem*{lem*}{Lemma}
+
+% 1.c) Marcos (mdframed)
+\mdfdefinestyle{thmBox}{
+  linecolor=ThmFrame, backgroundcolor=ThmBack,
+  linewidth=0.8pt, roundcorner=2pt,
+  innerleftmargin=8pt, innerrightmargin=8pt,
+  innertopmargin=6pt, innerbottommargin=6pt,
+  skipabove=8pt, skipbelow=8pt
+}
+
+% Aplicar marcos a cada entorno
+\surroundwithmdframed[style=thmBox]{thm}
+\surroundwithmdframed[style=thmBox]{thm*}
+\surroundwithmdframed[style=thmBox]{prp}
+\surroundwithmdframed[style=thmBox]{prp*}
+\surroundwithmdframed[style=thmBox]{cor}
+\surroundwithmdframed[style=thmBox]{cor*}
+\surroundwithmdframed[style=thmBox]{lem}
+\surroundwithmdframed[style=thmBox]{lem*}
+
+% 1.d) Color del texto del cuerpo
+\AtBeginEnvironment{thm}{\color{ThmBody}}
+\AtBeginEnvironment{thm*}{\color{ThmBody}}
+\AtBeginEnvironment{prp}{\color{ThmBody}}
+\AtBeginEnvironment{prp*}{\color{ThmBody}}
+\AtBeginEnvironment{cor}{\color{ThmBody}}
+\AtBeginEnvironment{cor*}{\color{ThmBody}}
+\AtBeginEnvironment{lem}{\color{ThmBody}}
+\AtBeginEnvironment{lem*}{\color{ThmBody}}
+
+% ============================================================
+% 2) SECCIÓN: DEFINICIÓN (dfn)
+% ============================================================
+% 2.a) Estilo de cabecera (amsthm)
+\newtheoremstyle{defStyle}%
+  {6pt}{6pt}%
+  {\upshape}%       cuerpo recto
+  {}%
+  {\color{DefHead}\bfseries}% Cabecera
+  {.}%
+  {0.5em}%
+  {\thmname{#1}\ \thmnumber{#2}\thmnote{ (#3)}}
+
+\theoremstyle{defStyle}
+
+% 2.b) Entornos
+\newtheorem{dfn}[thm]{Definition}
+\newtheorem*{dfn*}{Definition}
+
+% 2.c) Marco
+\mdfdefinestyle{defBox}{
+  linecolor=DefFrame, backgroundcolor=DefBack,
+  linewidth=0.8pt, roundcorner=2pt,
+  innerleftmargin=8pt, innerrightmargin=8pt,
+  innertopmargin=6pt, innerbottommargin=6pt,
+  skipabove=8pt, skipbelow=8pt
+}
+
+\surroundwithmdframed[style=defBox]{dfn}
+\surroundwithmdframed[style=defBox]{dfn*}
+
+% 2.d) Color del texto del cuerpo
+\AtBeginEnvironment{dfn}{\color{DefBody}}
+\AtBeginEnvironment{dfn*}{\color{DefBody}}
+
+% ============================================================
+% 3) SECCIÓN: OBSERVACIÓN / EJEMPLO / EJERCICIO (rem, ex, exe)
+% ============================================================
+% 3.a) Estilo de cabecera (amsthm)
+\newtheoremstyle{remStyle}%
+  {6pt}{6pt}%
+  {\upshape}%
+  {}%
+  {\color{RemHead}\bfseries}%
+  {.}%
+  {0.5em}%
+  {\thmname{#1}\ \thmnumber{#2}\thmnote{ (#3)}}
+
+\theoremstyle{remStyle}
+
+% 3.b) Entornos
+\newtheorem{rem}[thm]{Remark}
+\newtheorem*{rem*}{Remark}
+
+\newtheorem{ex}[thm]{Example}
+\newtheorem*{ex*}{Example}
+
+\newtheorem{exe}{Exercise} % contador independiente (como pediste)
+
+% 3.c) Marco
+\mdfdefinestyle{remBox}{
+  linecolor=RemFrame, backgroundcolor=RemBack,
+  linewidth=0.7pt, roundcorner=2pt,
+  innerleftmargin=8pt, innerrightmargin=8pt,
+  innertopmargin=6pt, innerbottommargin=6pt,
+  skipabove=8pt, skipbelow=8pt
+}
+
+\surroundwithmdframed[style=remBox]{rem}
+\surroundwithmdframed[style=remBox]{rem*}
+\surroundwithmdframed[style=remBox]{ex}
+\surroundwithmdframed[style=remBox]{ex*}
+\surroundwithmdframed[style=remBox]{exe}
+
+% 3.d) Color del texto del cuerpo
+\AtBeginEnvironment{rem}{\color{RemBody}}
+\AtBeginEnvironment{rem*}{\color{RemBody}}
+\AtBeginEnvironment{ex}{\color{RemBody}}
+\AtBeginEnvironment{ex*}{\color{RemBody}}
+\AtBeginEnvironment{exe}{\color{RemBody}}
+
+% ============================================================
+% 4) SECCIÓN: PRUEBA (proof → prf)
+% ============================================================
+% 4.a) Título y QED
+\renewcommand{\proofname}{Proof} % cambia a "Demostración" si lo prefieres
+\renewcommand{\qedsymbol}{\textcolor{PrfQED}{\(\blacksquare\)}}
+
+% 4.b) Alias prf manteniendo proof
+\let\oldproof\proof
+\let\endoldproof\endproof
+\newenvironment{prf}{\oldproof}{\endoldproof}
+\renewenvironment{proof}{\begin{prf}}{\end{prf}}
+
+% 4.c) Marco y color de texto
+\mdfdefinestyle{prfBox}{
+  linecolor=PrfFrame, backgroundcolor=PrfBack,
+  linewidth=0.6pt, roundcorner=2pt,
+  innerleftmargin=8pt, innerrightmargin=8pt,
+  innertopmargin=6pt, innerbottommargin=6pt,
+  skipabove=10pt, skipbelow=10pt
+}
+\surroundwithmdframed[style=prfBox]{prf}
+% Si quieres enmarcar también 'proof' directamente, activa:
+% \surroundwithmdframed[style=prfBox]{proof}
+
+\AtBeginEnvironment{prf}{\color{PrfBody}}
+% \AtBeginEnvironment{proof}{\color{PrfBody}} % si enmarcas 'proof' en lugar de 'prf'
+
+% ============================================================
+% 5) cleveref (opcional)
+% ============================================================
+\makeatletter
+\@ifpackageloaded{cleveref}{%
+  \crefname{thm}{theorem}{theorems}        \Crefname{thm}{Theorem}{Theorems}
+  \crefname{prp}{proposition}{propositions}\Crefname{prp}{Proposition}{Propositions}
+  \crefname{cor}{corollary}{corollaries}    \Crefname{cor}{Corollary}{Corollaries}
+  \crefname{lem}{lemma}{lemmas}             \Crefname{lem}{Lemma}{Lemmas}
+  \crefname{dfn}{definition}{definitions}   \Crefname{dfn}{Definition}{Definitions}
+  \crefname{rem}{remark}{remarks}           \Crefname{rem}{Remark}{Remarks}
+  \crefname{ex}{example}{examples}          \Crefname{ex}{Example}{Examples}
+  \crefname{exe}{exercise}{exercises}       \Crefname{exe}{Exercise}{Exercises}
+}{}
+\makeatother
+
+% ============================ FIN ===========================

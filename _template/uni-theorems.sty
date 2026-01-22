@@ -1,0 +1,699 @@
+% ============================================================
+% uni-theorems.sty — AMSTHM + MDFRAMED, parámetros por sección
+% ============================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{uni-theorems}[2025/11/08 Theorem boxes, grouped params]
+
+% --------- Dependencias
+\RequirePackage{amsthm}
+\RequirePackage[framemethod=tikz]{mdframed} % bordes/colores robustos
+\RequirePackage{xcolor}
+\RequirePackage{etoolbox}                   % \AtBeginEnvironment
+\RequirePackage{fancyhdr}
+
+
+% ╔════════════════════════════════════════════════════════════════════╗
+% ║                     COLOR CONFIGURATION SECTION                    ║
+% ║                  ** MODIFY COLORS HERE EASILY **                   ║
+% ╚════════════════════════════════════════════════════════════════════╝
+
+% ============================================================
+% 1) ALL BASE COLORS DEFINED HERE
+%    → Change these hex values to customize the entire theme
+% ============================================================
+
+% ──────────────────────────────────────────────
+% 1.1) PAGE COLORS (background and text)
+% ──────────────────────────────────────────────
+\definecolor{PageBgLight}{HTML}{FFFFFF}   % Light mode: page background
+\definecolor{PageInkLight}{HTML}{1F2326}  % Light mode: text color
+
+\definecolor{PageBgDark}{HTML}{1B1E20}    % Dark mode: page background
+\definecolor{PageInkDark}{HTML}{F3F4F6}   % Dark mode: text color
+
+% ──────────────────────────────────────────────
+% 1.2) PRIMARY ACCENTS (main colors for theorem boxes)
+% ──────────────────────────────────────────────
+% LIGHT MODE
+\definecolor{UniAccentA_L}{HTML}{1F7A8C}  % Theorem (teal)
+\definecolor{UniAccentB_L}{HTML}{C28E0E}  % Definition (gold/amber)
+\definecolor{UniAccentC_L}{HTML}{4F46E5}  % Proof (indigo)
+
+% DARK MODE
+\definecolor{UniAccentA_D}{HTML}{FF7A9C}  % Theorem (pink)
+\definecolor{UniAccentB_D}{HTML}{FF9166}  % Definition (coral)
+\definecolor{UniAccentC_D}{HTML}{A77B95}  % Proof (pink-gray)
+
+% ──────────────────────────────────────────────
+% 1.3) QUESTION BOX COLORS
+% ──────────────────────────────────────────────
+\definecolor{QFrameLight}{HTML}{2B4C7E}   % azul profundo académico
+\definecolor{QBackLight}{HTML}{EEF3FA}    % azul muy pálido, casi blanco
+
+
+\definecolor{QFrameDark}{HTML}{7DA7D9}    % azul desaturado luminoso
+\definecolor{QBackDark}{HTML}{1E2A38}     % azul noche
+
+
+% ──────────────────────────────────────────────
+% 1.4) CONFLICT BOX COLORS (separate from Question)
+% ──────────────────────────────────────────────
+% LIGHT MODE
+\definecolor{ConflictFrameLight}{HTML}{4B3F72}   % violeta grisáceo
+\definecolor{ConflictHeadLight}{HTML}{4B3F72}
+\definecolor{ConflictBackLight}{HTML}{F1EEF7}    % lavanda muy suave
+\definecolor{ConflictTextLight}{HTML}{2E2E38}    % gris frío
+
+
+% DARK MODE
+\definecolor{ConflictFrameDark}{HTML}{9A8FC2}    % violeta claro apagado
+\definecolor{ConflictHeadDark}{HTML}{9A8FC2}
+\definecolor{ConflictBackDark}{HTML}{241F2B}     % violeta casi negro
+\definecolor{ConflictTextDark}{HTML}{EDEDF2}
+
+
+
+% ============================================================
+% 2) DERIVED COLORS (calculated from base colors)
+%    → Change percentages (e.g., !80!black) to adjust intensity
+% ============================================================
+
+% ──────────────────────────────────────────────
+% 2.1) THEOREM COLORS (thm, prp, cor, lem)
+% ──────────────────────────────────────────────
+% LIGHT MODE
+\colorlet{ThmFrameLight}{UniAccentA_L}           % Frame color
+\colorlet{ThmHeadLight}{UniAccentA_L!80!black}   % Heading (80% accent + 20% black)
+\colorlet{ThmBodyLight}{UniAccentA_L!70!black}   % Body text (70% accent + 30% black)
+\colorlet{ThmBackLight}{UniAccentA_L!10!white}   % Background (10% accent + 90% white)
+
+% DARK MODE
+\colorlet{ThmFrameDark}{UniAccentA_D}            % Frame color
+\colorlet{ThmHeadDark}{UniAccentA_D!85!white}    % Heading (85% accent + 15% white)
+\colorlet{ThmBodyDark}{UniAccentA_D!75!white}    % Body text (75% accent + 25% white)
+\colorlet{ThmBackDark}{UniAccentA_D!18!black}    % Background (18% accent + 82% black)
+
+% ──────────────────────────────────────────────
+% 2.2) DEFINITION COLORS (dfn)
+% ──────────────────────────────────────────────
+% LIGHT MODE
+\definecolor{DefFrameLight}{HTML}{2D6A4F}   % verde petróleo académico
+\definecolor{DefHeadLight}{HTML}{2D6A4F}
+\definecolor{DefBodyLight}{HTML}{1F3D2B}    % verde muy oscuro (texto)
+\definecolor{DefBackLight}{HTML}{EDF6F1}  
+% DARK MODE
+\definecolor{DefFrameDark}{HTML}{74C69D}    % verde apagado luminoso
+\definecolor{DefHeadDark}{HTML}{74C69D}
+\definecolor{DefBodyDark}{HTML}{E6F4EF}     % texto verdoso muy claro
+\definecolor{DefBackDark}{HTML}{1F2D28}     % verde noche técnico
+
+% ──────────────────────────────────────────────
+% 2.3) REMARK/EXAMPLE/EXERCISE COLORS (rem, ex, exe)
+% ──────────────────────────────────────────────
+% LIGHT MODE (neutral: derived from page ink)
+\colorlet{RemFrameLight}{PageInkLight!40}
+\colorlet{RemHeadLight}{PageInkLight!80}
+\colorlet{RemBodyLight}{PageInkLight}
+\colorlet{RemBackLight}{PageInkLight!5}
+
+% DARK MODE (neutral: derived from page ink)
+\colorlet{RemFrameDark}{PageInkDark!35}
+\colorlet{RemHeadDark}{PageInkDark!85}
+\colorlet{RemBodyDark}{PageInkDark}
+\colorlet{RemBackDark}{PageInkDark!10!black}
+
+% ──────────────────────────────────────────────
+% 2.4) PROOF COLORS (prf, proof)
+% ──────────────────────────────────────────────
+% LIGHT MODE
+\colorlet{PrfFrameLight}{UniAccentC_L}
+\colorlet{PrfHeadLight}{UniAccentC_L!80!black}
+\colorlet{PrfBodyLight}{UniAccentC_L!70!black}
+\colorlet{PrfBackLight}{UniAccentC_L!10!white}
+\colorlet{PrfQEDLight}{UniAccentC_L}             % QED symbol color
+
+% DARK MODE
+\colorlet{PrfFrameDark}{UniAccentC_D}
+\colorlet{PrfHeadDark}{UniAccentC_D!85!white}
+\colorlet{PrfBodyDark}{UniAccentC_D!75!white}
+\colorlet{PrfBackDark}{UniAccentC_D!18!black}
+\colorlet{PrfQEDDark}{UniAccentA_D}              % QED symbol (matches theorem accent)
+
+
+% ╔════════════════════════════════════════════════════════════════════╗
+% ║                       THEME SWITCHING SYSTEM                       ║
+% ║                   (No need to modify this section)                 ║
+% ╚════════════════════════════════════════════════════════════════════╝
+
+\newif\ifunidarktheme
+\unidarkthemefalse % ← Default: LIGHT mode (change to \unidarkthemetrue for DARK)
+
+% ---------- Internal theme applicator ----------
+\newcommand{\Uni@ApplyTheme}{%
+  \ifunidarktheme
+    \colorlet{ThmFrame}{ThmFrameDark}
+    \colorlet{ThmBack}{ThmBackDark}
+    \colorlet{ThmHead}{ThmHeadDark}
+    \colorlet{ThmBody}{ThmBodyDark}
+    \colorlet{DefFrame}{DefFrameDark}
+    \colorlet{DefBack}{DefBackDark}
+    \colorlet{DefHead}{DefHeadDark}
+    \colorlet{DefBody}{DefBodyDark}
+    \colorlet{RemFrame}{RemFrameDark}
+    \colorlet{RemBack}{RemBackDark}
+    \colorlet{RemHead}{RemHeadDark}
+    \colorlet{RemBody}{RemBodyDark}
+    \colorlet{PrfFrame}{PrfFrameDark}
+    \colorlet{PrfBack}{PrfBackDark}
+    \colorlet{PrfHead}{PrfHeadDark}
+    \colorlet{PrfBody}{PrfBodyDark}
+    \colorlet{PrfQED}{PrfQEDDark}
+    \colorlet{UniPageBg}{PageBgDark}
+    \colorlet{UniPageInk}{PageInkDark}
+  \else
+    \colorlet{ThmFrame}{ThmFrameLight}
+    \colorlet{ThmBack}{ThmBackLight}
+    \colorlet{ThmHead}{ThmHeadLight}
+    \colorlet{ThmBody}{ThmBodyLight}
+    \colorlet{DefFrame}{DefFrameLight}
+    \colorlet{DefBack}{DefBackLight}
+    \colorlet{DefHead}{DefHeadLight}
+    \colorlet{DefBody}{DefBodyLight}
+    \colorlet{RemFrame}{RemFrameLight}
+    \colorlet{RemBack}{RemBackLight}
+    \colorlet{RemHead}{RemHeadLight}
+    \colorlet{RemBody}{RemBodyLight}
+    \colorlet{PrfFrame}{PrfFrameLight}
+    \colorlet{PrfBack}{PrfBackLight}
+    \colorlet{PrfHead}{PrfHeadLight}
+    \colorlet{PrfBody}{PrfBodyLight}
+    \colorlet{PrfQED}{PrfQEDLight}
+    \colorlet{UniPageBg}{PageBgLight}
+    \colorlet{UniPageInk}{PageInkLight}
+  \fi
+}
+\Uni@ApplyTheme
+
+% ---------- Question & special box theme applicators ----------
+\makeatletter
+\newcommand{\Uni@ApplyQuestionTheme}{%
+  \ifunidarktheme
+    \colorlet{QFrame}{QFrameDark}%
+    \colorlet{QBack}{QBackDark}%
+  \else
+    \colorlet{QFrame}{QFrameLight}%
+    \colorlet{QBack}{QBackLight}%
+  \fi
+}
+
+\newcommand{\Uni@ApplyConflictTheme}{%
+  \ifunidarktheme
+    \colorlet{ConflictFrame}{ConflictFrameDark}%
+    \colorlet{ConflictHead}{ConflictHeadDark}%
+    \colorlet{ConflictBack}{ConflictBackDark}%
+    \colorlet{ConflictText}{ConflictTextDark}%
+  \else
+    \colorlet{ConflictFrame}{ConflictFrameLight}%
+    \colorlet{ConflictHead}{ConflictHeadLight}%
+    \colorlet{ConflictBack}{ConflictBackLight}%
+    \colorlet{ConflictText}{ConflictTextLight}%
+  \fi
+}
+
+% Derived backgrounds for special boxes (Intuition, Application)
+\newcommand{\Uni@ApplyBoxBacks}{%
+  \colorlet{ThinkFrame}{RemFrame}%
+  \colorlet{ThinkText}{RemBody}%
+  \ifunidarktheme
+    % Dark mode: tint toward black
+    \colorlet{IntuitionBack}{ThinkFrame!18!black}%
+    \colorlet{ApplicationBack}{DefFrame!18!black}%
+  \else
+    % Light mode: tint toward white
+    \colorlet{IntuitionBack}{ThinkFrame!8!white}%
+    \colorlet{ApplicationBack}{DefFrame!9!white}%
+  \fi
+}
+
+% Public wrappers
+\newcommand{\UniApplyQuestionTheme}{\Uni@ApplyQuestionTheme}
+\newcommand{\UniApplyConflictTheme}{\Uni@ApplyConflictTheme}
+\newcommand{\UniApplyBoxBacks}{\Uni@ApplyBoxBacks}
+\makeatother
+
+% Apply at load time
+\UniApplyQuestionTheme
+\UniApplyConflictTheme
+\UniApplyBoxBacks
+
+% ---------- User API for theme switching ----------
+\makeatletter
+\newcommand{\UniUseDark}{%
+  \unidarkthemetrue
+  \Uni@ApplyTheme
+  \UniApplyQuestionTheme
+  \UniApplyConflictTheme
+  \UniApplyBoxBacks
+}
+
+\newcommand{\UniUseLight}{%
+  \unidarkthemefalse
+  \Uni@ApplyTheme
+  \UniApplyQuestionTheme
+  \UniApplyConflictTheme
+  \UniApplyBoxBacks
+}
+\makeatother
+
+\newcommand{\UniPage}{\pagecolor{UniPageBg}\color{UniPageInk}} % applies page bg/text color
+
+
+% ╔════════════════════════════════════════════════════════════════════╗
+% ║                    HEADER/FOOTER CONFIGURATION                     ║
+% ╚════════════════════════════════════════════════════════════════════╝
+
+% --- Initialize fancyhdr (once) and color page numbers according to theme ---
+\newcommand{\UniInitFancy}{%
+  \pagestyle{fancy}%
+  \fancyhf{}%
+  \fancyfoot[C]{\textcolor{UniPageInk}{\thepage}}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+  \fancypagestyle{plain}{%
+    \fancyhf{}%
+    \fancyfoot[C]{\textcolor{UniPageInk}{\thepage}}%
+    \renewcommand{\headrulewidth}{0pt}%
+    \renewcommand{\footrulewidth}{0pt}%
+  }%
+}
+
+% --- Recolor page number according to theme ---
+\newcommand{\UniColorPageNumber}{%
+  \fancyfoot[C]{\textcolor{UniPageInk}{\thepage}}%
+  \fancypagestyle{plain}{%
+    \fancyhf{}%
+    \fancyfoot[C]{\textcolor{UniPageInk}{\thepage}}%
+    \renewcommand{\headrulewidth}{0pt}%
+    \renewcommand{\footrulewidth}{0pt}%
+  }%
+}
+
+% ========= Simple API for header and footer =========
+% Automatically colors with active theme color (UniPageInk)
+
+% Clear/define header (L,C,R)
+\newcommand{\UniClearHeader}{\fancyhead{}}
+\newcommand{\UniSetHeader}[3]{%
+  \UniClearHeader
+  \fancyhead[L]{\textcolor{UniPageInk}{#1}}%
+  \fancyhead[C]{\textcolor{UniPageInk}{#2}}%
+  \fancyhead[R]{\textcolor{UniPageInk}{#3}}%
+}
+
+% Clear/define footer (L,C,R)
+\newcommand{\UniClearFooter}{\fancyfoot{}}
+\newcommand{\UniSetFooter}[3]{%
+  \UniClearFooter
+  \fancyfoot[L]{\textcolor{UniPageInk}{#1}}%
+  \fancyfoot[C]{\textcolor{UniPageInk}{#2}}%
+  \fancyfoot[R]{\textcolor{UniPageInk}{#3}}%
+}
+
+% Header/footer rule lines
+\newcommand{\UniHeadRule}[1]{\renewcommand{\headrulewidth}{#1}} % e.g. 0.4pt or 0pt
+\newcommand{\UniFootRule}[1]{\renewcommand{\footrulewidth}{#1}}
+
+%====== Support for "marks" to put section/subsection title in header ======
+\makeatletter
+\newcommand{\UniUseSectionRightmark}{%
+  \renewcommand{\sectionmark}[1]{\markright{\thesection\quad ##1}}%
+  \renewcommand{\subsectionmark}[1]{\markright{\thesubsection\quad ##1}}%
+}
+\makeatother
+
+% Classic header: left=name, center=section, right=page
+\newcommand{\UniHeaderClassic}[1][EHC]{%
+  \UniUseSectionRightmark
+  \UniSetHeader{#1}{\nouppercase{\rightmark}}{\thepage}%
+}
+
+% Move page number from footer to header (and clear footer)
+\newcommand{\UniMovePageNumberToHeader}[1][R]{%
+  \UniClearFooter
+  \ifdefstring{#1}{L}{\fancyhead[L]{\textcolor{UniPageInk}{\thepage}}}{}%
+  \ifdefstring{#1}{C}{\fancyhead[C]{\textcolor{UniPageInk}{\thepage}}}{}%
+  \ifdefstring{#1}{R}{\fancyhead[R]{\textcolor{UniPageInk}{\thepage}}}{}%
+}
+
+\renewcommand{\UniPage}{%
+  \pagecolor{UniPageBg}\color{UniPageInk}%
+  \UniColorPageNumber
+}
+
+% --- Force NO header on title page (keeps page number in footer) ---
+\makeatletter
+\AtBeginDocument{%
+  \@ifundefined{maketitle}{}{%
+    \pretocmd{\maketitle}{\thispagestyle{plain}}{}{}%
+  }%
+}
+\makeatother
+
+
+% ╔════════════════════════════════════════════════════════════════════╗
+% ║                      THEOREM ENVIRONMENTS                          ║
+% ╚════════════════════════════════════════════════════════════════════╝
+
+% ============================================================
+% 1) THEOREM SECTION (thm, prp, cor, lem)
+% ============================================================
+% 1.a) Heading style (amsthm)
+\newtheoremstyle{thmStyle}%
+  {6pt}{6pt}%      Space above/below
+  {\itshape}%      Body font
+  {}%              Indent
+  {\color{ThmHead}\bfseries\scshape}% Head font (color + weight + small caps)
+  {.}%             Punctuation after head
+  {0.5em}%         Space after head
+  {\thmname{#1}\ \thmnumber{#2}\thmnote{ (#3)}}
+
+\theoremstyle{thmStyle}
+
+% 1.b) Environment definitions and numbering
+\newtheorem{thm}{Theorem}[section]
+\newtheorem*{thm*}{Theorem}
+
+\newtheorem{prp}[thm]{Proposition}
+\newtheorem*{prp*}{Proposition}
+
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem*{cor*}{Corollary}
+
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem*{lem*}{Lemma}
+
+% 1.c) Frames (mdframed)
+\mdfdefinestyle{thmBox}{
+  linecolor=ThmFrame, backgroundcolor=ThmBack,
+  linewidth=0.8pt, roundcorner=2pt,
+  innerleftmargin=8pt, innerrightmargin=8pt,
+  innertopmargin=6pt, innerbottommargin=6pt,
+  skipabove=8pt, skipbelow=8pt
+}
+
+% Apply frames to each environment
+\surroundwithmdframed[style=thmBox]{thm}
+\surroundwithmdframed[style=thmBox]{thm*}
+\surroundwithmdframed[style=thmBox]{prp}
+\surroundwithmdframed[style=thmBox]{prp*}
+\surroundwithmdframed[style=thmBox]{cor}
+\surroundwithmdframed[style=thmBox]{cor*}
+\surroundwithmdframed[style=thmBox]{lem}
+\surroundwithmdframed[style=thmBox]{lem*}
+
+% 1.d) Body text color
+\AtBeginEnvironment{thm}{\color{ThmBody}}
+\AtBeginEnvironment{thm*}{\color{ThmBody}}
+\AtBeginEnvironment{prp}{\color{ThmBody}}
+\AtBeginEnvironment{prp*}{\color{ThmBody}}
+\AtBeginEnvironment{cor}{\color{ThmBody}}
+\AtBeginEnvironment{cor*}{\color{ThmBody}}
+\AtBeginEnvironment{lem}{\color{ThmBody}}
+\AtBeginEnvironment{lem*}{\color{ThmBody}}
+
+% ============================================================
+% 2) DEFINITION SECTION (dfn)
+% ============================================================
+% 2.a) Heading style (amsthm)
+\newtheoremstyle{defStyle}%
+  {6pt}{6pt}%
+  {\upshape}%       upright body
+  {}%
+  {\color{DefHead}\bfseries}% Heading
+  {.}%
+  {0.5em}%
+  {\thmname{#1}\ \thmnumber{#2}\thmnote{ (#3)}}
+
+\theoremstyle{defStyle}
+
+% 2.b) Environments
+\newtheorem{dfn}{Definición}[section]
+\newtheorem*{dfn*}{Definición}
+
+% Alias: definition → mismo contador que dfn
+\let\thedefinition\thedfn
+\newtheorem{definition}[dfn]{Definición}
+\newtheorem*{definition*}{Definición}
+
+% 2.c) Frame
+\mdfdefinestyle{defBox}{
+  linecolor=DefFrame, backgroundcolor=DefBack,
+  linewidth=0.8pt, roundcorner=2pt,
+  innerleftmargin=8pt, innerrightmargin=8pt,
+  innertopmargin=6pt, innerbottommargin=6pt,
+  skipabove=8pt, skipbelow=8pt
+}
+
+\surroundwithmdframed[style=defBox]{dfn}
+\surroundwithmdframed[style=defBox]{dfn*}
+\surroundwithmdframed[style=defBox]{definition}
+\surroundwithmdframed[style=defBox]{definition*}
+
+% 2.d) Body text color
+\AtBeginEnvironment{dfn}{\color{DefBody}}
+\AtBeginEnvironment{dfn*}{\color{DefBody}}
+\AtBeginEnvironment{definition}{\color{DefBody}}
+\AtBeginEnvironment{definition*}{\color{DefBody}}
+
+% ============================================================
+% 3) REMARK / EXAMPLE / EXERCISE SECTION (rem, ex, exe)
+% ============================================================
+% 3.a) Heading style (amsthm)
+\newtheoremstyle{remStyle}%
+  {6pt}{6pt}%
+  {\upshape}%
+  {}%
+  {\color{RemHead}\bfseries}%
+  {.}%
+  {0.5em}%
+  {\thmname{#1}\ \thmnumber{#2}\thmnote{ (#3)}}
+
+\theoremstyle{remStyle}
+
+% 3.b) Environments
+\newtheorem{rem}[thm]{Remark}
+\newtheorem*{rem*}{Remark}
+
+\newtheorem{ex}[thm]{Example}
+\newtheorem*{ex*}{Example}
+
+\newtheorem{exe}{Exercise} % independent counter
+
+% Solution environments (sol, solucion)
+\newenvironment{sol}{%
+  \par\noindent\textbf{\color{RemHead}Solution:}\quad\color{RemBody}%
+}{}
+
+\newenvironment{solucion}{%
+  \par\noindent\textbf{\color{RemHead}Solución:}\quad\color{RemBody}%
+}{}
+
+% 3.c) Frame
+\mdfdefinestyle{remBox}{
+  linecolor=RemFrame, backgroundcolor=RemBack,
+  linewidth=0.7pt, roundcorner=2pt,
+  innerleftmargin=8pt, innerrightmargin=8pt,
+  innertopmargin=6pt, innerbottommargin=6pt,
+  skipabove=8pt, skipbelow=8pt
+}
+
+\surroundwithmdframed[style=remBox]{rem}
+\surroundwithmdframed[style=remBox]{rem*}
+\surroundwithmdframed[style=remBox]{ex}
+\surroundwithmdframed[style=remBox]{ex*}
+\surroundwithmdframed[style=remBox]{exe}
+
+% 3.d) Body text color
+\AtBeginEnvironment{rem}{\color{RemBody}}
+\AtBeginEnvironment{rem*}{\color{RemBody}}
+\AtBeginEnvironment{ex}{\color{RemBody}}
+\AtBeginEnvironment{ex*}{\color{RemBody}}
+\AtBeginEnvironment{exe}{\color{RemBody}}
+
+% ============================================================
+% 4) PROOF SECTION (proof → prf)
+% ============================================================
+% 4.a) Title and QED
+\renewcommand{\proofname}{Proof}
+\renewcommand{\qedsymbol}{\textcolor{PrfQED}{\(\blacksquare\)}}
+
+% 4.b) Alias prf while keeping proof
+\let\oldproof\proof
+\let\endoldproof\endproof
+\newenvironment{prf}{\oldproof}{\endoldproof}
+\renewenvironment{proof}{\begin{prf}}{\end{prf}}
+
+% 4.c) Frame and text color
+\mdfdefinestyle{prfBox}{
+  linecolor=PrfFrame, backgroundcolor=PrfBack,
+  linewidth=0.6pt, roundcorner=2pt,
+  innerleftmargin=8pt, innerrightmargin=8pt,
+  innertopmargin=6pt, innerbottommargin=6pt,
+  skipabove=10pt, skipbelow=10pt
+}
+\surroundwithmdframed[style=prfBox]{prf}
+
+\AtBeginEnvironment{prf}{\color{PrfBody}}
+
+% ============================================================
+% 5) cleveref (optional)
+% ============================================================
+\makeatletter
+\@ifpackageloaded{cleveref}{%
+  \crefname{thm}{theorem}{theorems}         \Crefname{thm}{Theorem}{Theorems}
+  \crefname{prp}{proposition}{propositions} \Crefname{prp}{Proposition}{Propositions}
+  \crefname{cor}{corollary}{corollaries}    \Crefname{cor}{Corollary}{Corollaries}
+  \crefname{lem}{lemma}{lemmas}             \Crefname{lem}{Lemma}{Lemmas}
+  \crefname{dfn}{definición}{definiciones}   \Crefname{dfn}{Definición}{Definiciones}
+  \crefname{definition}{definición}{definiciones} \Crefname{definition}{Definición}{Definiciones}
+  \crefname{rem}{remark}{remarks}           \Crefname{rem}{Remark}{Remarks}
+  \crefname{ex}{example}{examples}          \Crefname{ex}{Example}{Examples}
+  \crefname{exe}{exercise}{exercises}       \Crefname{exe}{Exercise}{Exercises}
+  \crefname{question}{pregunta}{preguntas} \Crefname{question}{Pregunta}{Preguntas}
+}{}
+\makeatother
+
+% --- autoref names (hyperref) ---
+\providecommand*{\dfnautorefname}{Definición}
+\providecommand*{\definitionautorefname}{Definición}
+
+
+% ╔════════════════════════════════════════════════════════════════════╗
+% ║                    SPECIAL BOXES (THOUGHT/REFLECTION)              ║
+% ╚════════════════════════════════════════════════════════════════════╝
+
+% ---------- INTUITION ----------
+\mdfdefinestyle{intuitionBox}{
+  linecolor=ThinkFrame,
+  backgroundcolor=IntuitionBack,
+  linewidth=2pt,
+  leftline=true,
+  rightline=false,
+  topline=false,
+  bottomline=false,
+  innerleftmargin=10pt,
+  innerrightmargin=6pt,
+  innertopmargin=6pt,
+  innerbottommargin=6pt,
+  skipabove=8pt,
+  skipbelow=8pt
+}
+\newenvironment{intuition}{%
+  \begin{mdframed}[style=intuitionBox]%
+  \textbf{Intuition. }\color{ThinkText}%
+}{%
+  \end{mdframed}%
+}
+
+
+% ---------- CONFLICT (with optional title) ----------
+\mdfdefinestyle{conflictBox}{
+  linecolor=ConflictFrame,
+  backgroundcolor=ConflictBack,
+  linewidth=1.4pt,
+  roundcorner=2pt,
+  innerleftmargin=8pt,
+  innerrightmargin=8pt,
+  innertopmargin=6pt,
+  innerbottommargin=6pt,
+  skipabove=10pt,
+  skipbelow=10pt
+}
+\newenvironment{conflict}[1][]{%
+  \begin{mdframed}[style=conflictBox]%
+  \ifstrempty{#1}{%
+    {\bfseries\color{ConflictHead}Conflicto}\par\vspace{0.25em}%
+  }{%
+    {\bfseries\color{ConflictHead}Conflicto: #1}\par\vspace{0.25em}%
+  }%
+  \color{ConflictText}%
+}{%
+  \end{mdframed}%
+}
+
+
+% ---------- QUESTION ----------
+\newcounter{question}[section]
+\renewcommand{\thequestion}{\thesection.\arabic{question}}
+
+\mdfdefinestyle{questionBox}{
+  linecolor=QFrame,
+  backgroundcolor=QBack,
+  linewidth=1pt,
+  roundcorner=2pt,
+  innerleftmargin=8pt,
+  innerrightmargin=8pt,
+  innertopmargin=6pt,
+  innerbottommargin=6pt,
+  skipabove=8pt,
+  skipbelow=8pt
+}
+\newenvironment{question}[1]{%
+  \refstepcounter{question}%
+  \begin{mdframed}[style=questionBox]%
+  {\bfseries\color{QFrame}Pregunta \thequestion:\ #1}\par\vspace{0.30em}%
+  \color{ThinkText}%
+}{%
+  \end{mdframed}%
+}
+
+
+% ---------- APPLICATION (with optional title) ----------
+\mdfdefinestyle{applicationBox}{
+  linecolor=DefFrame,
+  backgroundcolor=ApplicationBack,
+  linewidth=0.9pt,
+  roundcorner=1pt,
+  innerleftmargin=8pt,
+  innerrightmargin=8pt,
+  innertopmargin=6pt,
+  innerbottommargin=6pt,
+  skipabove=6pt,
+  skipbelow=6pt
+}
+\newenvironment{application}[1][]{%
+  \begin{mdframed}[style=applicationBox]%
+  \ifstrempty{#1}{%
+    {\bfseries\color{DefFrame}Aplicación}\par\vspace{0.25em}%
+  }{%
+    {\bfseries\color{DefFrame}Aplicación: #1}\par\vspace{0.25em}%
+  }%
+  \color{ThinkText}%
+}{%
+  \end{mdframed}%
+}
+
+
+% ---------- REFLECTION ----------
+\mdfdefinestyle{reflectionBox}{
+  linecolor=ThinkFrame,
+  backgroundcolor=IntuitionBack,
+  linewidth=1pt,
+  leftline=true,
+  rightline=false,
+  topline=false,
+  bottomline=false,
+  innerleftmargin=10pt,
+  innerrightmargin=6pt,
+  innertopmargin=6pt,
+  innerbottommargin=6pt,
+  skipabove=10pt,
+  skipbelow=10pt
+}
+\newenvironment{reflection}{%
+  \begin{mdframed}[style=reflectionBox]%
+  \itshape\color{ThinkText}%
+}{%
+  \end{mdframed}%
+}
+% ============================================================

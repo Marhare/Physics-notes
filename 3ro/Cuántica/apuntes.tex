@@ -1,0 +1,665 @@
+\documentclass[a4paper,11pt]{article}
+
+% ==== PAQUETES BÁSICOS ====
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage[
+  a4paper,
+  left=2.5cm,
+  right=2.5cm,
+  top=2.7cm,
+  bottom=2.7cm
+]{geometry}
+% ==== BIBLIOGRAFÍA (biblatex + biber) ====
+\usepackage{csquotes}
+\usepackage[
+  backend=biber,
+  style=numeric,
+  sorting=none
+]{biblatex}
+\addbibresource{refs.bib}
+
+% ==== TU PAQUETE DE TEOREMAS ====
+\usepackage{uni-theorems}
+% Opcional (comentado): activa el tema/claro/oscuro y fondo de página
+ \UniUseLight    % tema claro (por defecto)
+% \UniUseDark     % tema oscuro
+ \UniPage        % aplica fondo/texto del tema
+ \UniInitFancy   % inicializa fancyhdr y colorea número de página
+
+% ==== ENCABEZADOS PERSONALIZADOS (comentado) ====
+ \UniUseSectionRightmark
+ \UniSetHeader{MECÁNICA CUÁNTICA}{}{\nouppercase{\rightmark}}
+% \UniMovePageNumberToHeader[R]
+ \UniHeadRule{0.4pt}
+ \UniFootRule{0.4pt}
+
+% ==== CONFIGURACIÓN DE HIPERENLACES ====
+\hypersetup{
+  colorlinks = true,
+  linkcolor  = blue,
+  citecolor  = teal,
+  urlcolor   = magenta
+}
+% ==== METADATOS ====
+\title{Apuntes de Mecánica Cuántica}
+\author{Martín Alberto Häderli Revuelta}
+\date{23 de diciembre de 2025}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+\section{Los orígenes de la Mecánica Cuántica}
+La Mecánica Cuántica surge a principios del siglo XX como intento de explicar ciertos fenómenos físicos que no podían ser explicados mediante la Mecánica Clásica. Algunos de estos fenómenos son: La radiación del cuerpo negro, el efecto fotoeléctrico y las líneas espectrales de emisión.
+
+De estos experimentos, se extrajeron dos grandes conclusiones: Las partículas que conforman la materia poseen comportamientos tanto corpusculares como ondulatorios y la energía viene discretizada en lo que se denominan \(\mathbf{cuantos}\). 
+\section{Fundamento matemático de la Mecánica Cuántica}
+Como consecuencia del estudio de estos fenómenos se establecieron un conjunto de postulados que establecen los hechos que damos por válidos a la hora de tratar con la cuántica.
+\begin{question}{¿Es necesario establecer postulados para la Cuántica?}
+La física es una ciencia, basada en hechos, en observaciones\ldots El conocimiento debe construirse. No podemos aspirar a saberlo todo a partir de nada. Una verdad en ciencia es relativa, no podemos asegurar que sea verdad siempre. No podemos asegurar que la Ley de la Gravitación Universal sea universal. Este es el conocido \href{https://en.wikipedia.org/w/index.php?title=Problem_of_induction&oldid=1293141206}{Problema de la inducción}, el cual nos muestra que por mucho que pensemos en una afirmación como verdadera, nunca podremos estar seguros de que lo sea en todos los casos posibles. Es precisamente esto que la física se diferencia de las matemáticas. 
+
+Pero esta no es la pregunta que me hago yo aquí. La pregunta es: ¿Es necesario establecer unos nuevos postulados en la Mecánica Cuántica? Es evidente que en la transición física en la cual pasamos de objetos macroscópicos a objetos microscópicos aparecen (o desaparecen si lo vemos al revés) ciertos comportamientos que no pueden ser explicados mediante los postulados de la Mecánica Clásica. Hemos perdido información al pasar de algo microscópico a algo macroscópico. Por lo que, es necesario establecer nuevos postulados. Es necesario dar algo como verdad y para comprobar esta verdad siempre debemos apoyarnos en la experimentación y suponer que nuestros sentidos nunca nos engañan.
+
+Finalmente, destacar que la Mecánica Cuántica no es una teoría completa, por lo que tampoco hemos de ceñirnos a sus postulados como verdades absolutas. Solo, por ahora.
+\end{question}
+\newpage
+Los postulados de la Mecánica Cuántica son los siguientes:
+\begin{itemize}
+    \item \textbf{Postulado del Estado} El estado de un sistema físico viene representado por un vector unitario en un espacio de Hilbert complejo.
+    \item \textbf{Postulado del Observable} A cada observable físico le corresponde un operador lineal autoadjunto en el espacio de Hilbert del sistema.
+    \item \textbf{Postulado de los Valores Propios} Los únicos valores posibles que se pueden obtener al medir un observable son los valores propios del operador asociado a dicho observable.
+    \item \textbf{Postulado de la Probabilidad} El resultado de una medición es probabilístico y viene dado por la regla de Born.
+    \item \textbf{Postulado de la Evolución Temporal} La evolución temporal de un sistema cerrado viene dada por la ecuación de Schrödinger.
+    \begin{equation}
+    \label{eq:apuntes-Schrödinger}
+    i\hbar \frac{d}{dt}|\psi(t)\rangle = \hat{H} |\psi(t)\rangle
+    \end{equation}
+\end{itemize}
+
+\subsection{Espacios de Hilbert}
+El formalismo matemático de la Mecánica Cuántica tiene su sustento sobre una estructura matemática llamada \(\mathbf{\text{Espacio de Hilbert}}\). Por definición, un espacio de Hilbert (\(\mathcal{H}\)) es:
+\begin{definition}[Espacio de Hilbert]
+Un espacio de Hilbert es un espacio con producto interno (real o complejo) que es completo con respecto a la norma inducida por dicho producto interno.
+\[
+\mathcal{H} = (V, \langle \cdot | \cdot \rangle)
+\]
+\end{definition}
+
+Vamos a explicar esto detalladamente. ¿En primer lugar, que es un espacio con producto interno?
+
+\begin{definition}[Producto interno]
+\label{def:productointerno}
+Un producto interno es una aplicación que nos asocia dos elementos de un espacio vectorial \(V\) sobre un cuerpo \(K\) (normalmente \(\mathbb{R}\) o \(\mathbb{C}\)) a un escalar en \(K\):
+\begin{equation}
+\langle \cdot | \cdot \rangle : V \times V \to K
+\end{equation}
+
+Y que además posee las siguientes propiedades:
+\begin{itemize}
+    \item \textbf{Linealidad en el segundo argumento:} Para todo \(u, v, w \in V\) y \(a, b \in K\):
+    \[
+    \langle u | a v + b w \rangle = a \langle u | v \rangle + b \langle u | w \rangle
+    \]
+    \item \textbf{Conjugación en el primer argumento:} Para todo \(u, v \in V\) y \(a \in K\):
+    \[
+    \langle a u | v \rangle = a^* \langle u | v \rangle
+    \]
+    donde \(a^*\) es el conjugado complejo de \(a\).
+    \item \textbf{Simetría conjugada:} Para todo \(u, v \in V\):
+    \[
+    \langle u | v \rangle = \langle v | u \rangle^*
+    \]
+    \item \textbf{Positividad:} Para todo \(u \in V\):
+    \[
+    \langle u | u \rangle \geq 0
+    \]
+    y
+    \[
+    \langle u | u \rangle = 0 \iff u = 0
+    \]
+\end{itemize}
+Aunque en algunas ocasiones, el producto interno puede ser lineal en el primer argumento y conjugado en el segundo, dependiendo de la convención adoptada. Además, de esta definición de producto interior, podemos definir una cantidad llamada \textbf{norma} de un vector \(u \in V\) como:
+\begin{equation}
+\label{eq:apuntes-norma}
+\|u\| = \sqrt{\langle u | u \rangle}
+\end{equation}
+que por la propiedad de positividad del producto interior, siempre será un número real no negativo. A partir de esta norma, podemos definir la distancia entre dos vectores \(u, v \in V\) como:
+\begin{equation}
+\label{eq:apuntes-distancia}
+d(u, v) = \|u - v\| = \sqrt{\langle u - v | u - v \rangle}  
+\end{equation}
+Y muy importante para más tarde, podemos utilizar la desigualdad de Cauchy-Schwarz, que nos dice que para todo \(u, v \in V\):
+\begin{equation}
+\label{eq:apuntes-schwarz}
+|\langle u | v \rangle|^2 \leq \langle u | u \rangle \langle v | v \rangle
+\end{equation}
+\end{definition}
+
+
+Una vez definida la distancia, podemos desempolvar el libro de Análisis Matemático y ver que cualquier espacio que tenga una noción de distancia, es un espacio métrico. ¿Ya está? ¿Ya acabamos con el aparataje matemático? No, aún nos falta un último detalle: La completitud. 
+\begin{definition}[Espacio completo]
+Un espacio métrico \((X, d)\) es completo si toda sucesión de Cauchy en \(X\) converge a un elemento de \(X\). Es decir, para toda sucesión \((x_n)_{n \in \mathbb{N}}\) en \(X\) que cumple que para todo \(\epsilon > 0\), echiste un \(N \in \mathbb{N}\) tal que para todos \(m, n \geq N\):
+\[d(x_n, x_m) < \epsilon\]
+entonces echiste un \(x \in X\) tal que:
+\[\lim_{n \to \infty} x_n = x\]
+\end{definition}
+\dots Ok. Lo que nos viene a decir esta definición, es que toda sucesión de elementos del espacio (Sucesión de Cauchy) que converja, lo hace a un elemento del propio espacio. 
+
+
+\begin{ex}[No completitud de \(\mathbb{Q}\)]
+\label{ex:apuntes-No completitud de Q}
+Imagina el conjunto de los números racionales \(\mathbb{Q}\) junto con las operaciones de multiplicación y suma (con sus respectivas inversas), y además estás muy aburrido. Tan aburrido estás que coges un número natural \(n\) y le calculas su inverso \(\frac{1}{n}\) y elevarlo al cuadrado \(\frac{1}{n^2}\). A sorpresa de nadie, nuestro inverso sigue siendo racional. Por tanto, sigues bastante aburrido y decides sumarle otro número natural \(m\) y calcular su inverso al cuadrado \(\frac{1}{m^2}\). Y cuando los sumas\ldots sigue siendo racional. Tu moral está por los suelos. Pero como sabes de matemáticas y conoces la magia de los números, decides sumar infinitos números racionales:
+\[S = \sum_{i=n}^{\infty} \frac{1}{i^2}\]
+Y finalmente ocurre. El resultado de esta suma infinita, a pesar de que es un número finito, no lo puedes expresar como un número racional. Has fabricado un número nuevo, un número irracional. Por tanto, el conjunto de los números racionales no es completo, ya que hemos encontrado una sucesión de números racionales (la suma infinita) que converge a un número irracional (un número fuera del conjunto). En cambio, si consideramos el conjunto de los números reales \(\mathbb{R}\), este sí es completo, ya que cualquier sucesión de números reales que converge, lo hace a un número real.
+
+\end{ex}
+
+
+Pues lo que le vamos a pedir a nuestro espacio con producto interno es que sea completo (porque vamos a jugar con infinitas cosas, y no queremos romper nada) y que esta completitud venga dada por la distancia \eqref{eq:apuntes-distancia} inducida por el producto interno. Y esto es precisamente un espacio de Hilbert.
+
+\subsubsection{Notación de Dirac}
+
+¿Y qué compone nuestro espacio de Hilbert? Pues vectores, que en Cuántica representaremos como kets \(\lvert \psi \rangle\). Estos vectores pueden ser combinados linealmente, es decir, si tenemos dos vectores \(\lvert \psi_1 \rangle\) y \(\lvert \psi_2 \rangle\), podemos formar un nuevo vector como:
+\begin{equation}
+\lvert \psi \rangle = a_1 \lvert \psi_1 \rangle + a_2 \lvert \psi_2 \rangle
+\end{equation}
+O podemos utilizar el producto interno para obtener un escalar a partir de dos vectores:
+\begin{equation}
+\langle \phi | \psi \rangle= k
+\end{equation}
+Como espacio vectorial, podemos escoger una base \(\{\lvert \phi_n \rangle\}_{n=1}^{N}\) y además, que sea ortonormal, es decir, que los vectores de la base cumplen:
+\begin{equation}
+\langle \phi_m | \phi_n \rangle = \delta_{mn}
+\end{equation}
+Así, todo vector de \(\mathcal{H}\) puede expresarse como combinación lineal de los vectores de la base:
+\begin{equation}
+\lvert \psi \rangle = \sum_{n=1}^{N} c_n \lvert \phi_n \rangle
+\end{equation}
+siendo los coeficientes \(c_n\) las \(\mathbf{coordenadas}\) del vector \(\lvert \psi \rangle\) en la base escogida. Estas coordenadas se pueden obtener ``proyectando'' nuestro vector sobre cada uno de los vectores de la base mediante el producto interno:
+\begin{equation}
+c_m = \langle \phi_m | \psi \rangle=\sum_{n=1}^{N} c_n \langle \phi_m | \phi_n \rangle= \sum_{n=1}^{N} c_n \delta_{mn}
+\end{equation}
+Sabiendo esto y utilizando \cref{def:productointerno}  podemos expresar el producto interno entre dos vectores \(\lvert \psi \rangle\) y \(\lvert \chi \rangle\) como:
+\begin{equation}
+\langle \chi | \psi \rangle = \sum_{n,m=1}^{N} d_m^* c_n \langle \phi_m\mid \phi_n\rangle  = \sum_{n=1}^{N} d_m^* c_n\delta_{mn}= \sum_{n=1}^{N} d_n^* c_n
+\end{equation}
+(donde utilizamos las propiedades de linealidad y conjugación del producto interno). Aquí puede nacer una intuición muy interesante y es que parece ser el vector \(\chi\) es quien determina la proyección del vector \(\psi\), como una aplicación\ldots
+
+\subsection{El Dual}
+Como en toda película buena, siempre hay un hermano malvado. Solo que en este caso también es bueno. Consideremos un par de aplicaciones lineales \(f\) y \(g\) y \(\lambda\) un número complejo. Entonces, \(f+g\) es la aplicación:
+\[
+\begin{aligned}
+f+g:\mathcal H &\to \mathbb C \\
+\lvert\varphi\rangle &\mapsto (f+g)(\lvert\varphi\rangle)
+= f(\lvert\varphi\rangle)+g(\lvert\varphi\rangle)
+\end{aligned}
+\]
+
+y \(\lambda f\) es la aplicación:
+\begin{align*}
+\lambda f : \mathcal{H} &\to \mathbb{C} \\
+\lvert \varphi \rangle &\mapsto (\lambda f)(\lvert \varphi \rangle)
+  = \lambda f(\lvert \varphi \rangle)
+\end{align*}
+Podemos ver claramente que estas aplicaciones cumplen las propiedades de un espacio vectorial. A este espacio vectorial lo llamaremos \(\mathcal{H}^*\) y lo denominaremos \textbf{espacio dual} de \(\mathcal{H}\). Esto oculta una idea más profunda, cualquier función puede ser expresada como combinación lineal de funciones base. Esto se puede ver fácilmente si recordamos las series de Fourier, donde escribimos una función periódica como combinación lineal de funciones seno y coseno. Pues en nuestro caso, podemos expresar cualquier aplicación lineal \(f \in \mathcal{H}^*\) como combinación lineal de las aplicaciones de la base del espacio dual. Además, \(\mathcal{H}^*\) es isomorfo a \(\mathcal{H}\), es decir, existe una biyección entre ambos espacios que preserva las operaciones de suma y multiplicación por escalar. Este isomorfismo viene dado por el producto interno. A cada vector \(\lvert \psi \rangle \in \mathcal{H}\) le corresponde un funcional lineal \(\langle \psi \rvert \in \mathcal{H}^*\), que llamaremos \(\mathbf{bra}\), definido como:
+\begin{align}
+\langle \psi \rvert : \mathcal{H} \to \mathbb{C} \\
+\lvert \phi \rangle \mapsto \langle \psi | \phi \rangle
+\end{align}
+
+Esta relación de dualidad la representaremos por medio de la llamada \textbf{conjugación hermítica} que se denota por el símbolo \(\dagger\):
+\begin{equation}
+\lvert \psi \rangle \xleftrightarrow{\dagger} \langle \psi \rvert
+\end{equation}
+Y si lo dejamos como combinación lineal de la base (recordemos la propiedad de conjugación en el primer argumento), tenemos:
+\begin{equation}
+\langle \psi \rvert = \sum_{n=1}^{N} c_n^* \langle \phi_n \rvert \xleftrightarrow{\dagger} \lvert \psi \rangle = \sum_{n=1}^{N} c_n \lvert \phi_n \rangle
+\end{equation}
+
+
+(más formalismo en Cuántica II, paywall)
+
+
+
+\subsection{Postulado de Estado}
+¿Cuánta información necesitamos para describir un sistema físico? Por ejemplo, una manzana. ¿Cuál es el mínimo conjunto de datos que necesitamos para determinar que una manzana es una manzana? ¿Quitando el hecho de que esté formado por millones de átomos, vale con decir la posición espacio-temporal de la manzana? ¿Y con su masa, color, volumen? ¿Son dos manzanas\ldots iguales? ¿Qué significa que dos objetos sean iguales?
+Más adelante veremos que en Mecánica Cuántica, dos electrones son idénticos en cuánto a masa, carga, forma\ldots pero no en posición o momento. Por tanto, simplificando nuestro problema, ¿cuánta información necesitamos para describir un electrón? ¿Su posición y momento? ¿O necesitamos más información? 
+Imaginémonos un mapa plano de nuestra ciudad y queremos ver dónde está nuestra casa, pues fácilmente podemos señalar con el dedo la posición de nuestra casa. Aparentemente, conocemos perfectamente el lugar donde está nuestra casa. Pero las casas no se suelen mover (unas respecto a las otras), por tanto, ¿qué ocurre si queremos determinar la posición de nuestro coche? ¿Valdría con señalar en el mapa donde está el coche, ahora? Obviamente no, ya que puedo ir a la compra en coche y moverme por la ciudad. Alguno podría pensar que con la posición y la velocidad ya es suficiente, pero no. Necesitamos otra herramienta más complicada, ya no nos vale con dar un par de valores como en el caso de una casa. Necesitamos una tabla de valores, en la cual, para cada instante t, nos devuelva la posición de nuestro coche. ¿Cuántos folios necesito para escribir esta tabla mágica? Pues guarda el boli, porque la respuesta es: infinitos. Pero que no caiga el ánimo, podemos utilizar estas funciones para tener una descripción completa del estado de nuestro coche.
+
+Ahora compliquemos más las cosas. Imagina que tienes muchas funciones que describen muchos trayectos de tu coche. Claro, eres una persona muy ocupada y no tienes tiempo para hacer otra tabla ¿Hay alguna forma de combinar todos los trayectos pasados para describir el trayecto futuro? Pues sí, pero tiene un precio. Ponte en el supuesto de que repites un viaje pasado, pues perfecto, simplemente le quitas el polvo al papel con la tabla y ya está. Incluso te serviría para ir al colegio y luego ir al supermercado. Pero, ¿si quiero ir a un sitio nuevo, me sirven 4 viajes o 6,7\ldots, viajes? La respuesta es no. Necesitas hacer infinitos viajes para poder describir un viaje nuevo como suma de los anteriores. En Mecánica Cuántica, haremos algo similar. Describiremos el estado de nuestro sistema físico como combinación de infinitos estados base. El espacio donde ``viven'' estas funciones es lo que conocemos como espacio de Hilbert.
+\begin{reflection}
+Sin embargo, alguien avispado podría pensar:``Oye, pero si he hecho infinitos viajes, no es posible que mi nuevo viaje siempre sea uno repetido?'' Esta vez la respuesta nos la dan las matemáticas. 
+
+De nuevo, imagina que tienes los números naturales: \(0, 1, 2, 3, \ldots\) y quieres hacer combinaciones lineales de estos números para obtener nuevos números. Por ejemplo, si cojo \(2\) y \(3\) puedo obtener \(5\) como combinación lineal: \(2 + 3 = 5\). Pero, ¿qué ocurre si quiero obtener el número \(\frac{1}{2}\)? No importa cuántas sumas o restas haga con los números naturales, nunca podré obtener \(\frac{1}{2}\). Para ello necesito los números racionales: \(\mathbb{Q} = \left\{\frac{a}{b} \mid a,b \in \mathbb{Z}, b \neq 0\right\}\).
+¿¡Pero si los números naturales son infinitos!? Sí, (Hablar de normalización, sumar infinitas cosas y de cardinalidad entre naturales y racionales)
+\end{reflection}
+Pues en Cuántica ocurre algo similar. Representaremos nuestros sistemas físicos mediantes vectores en un espacio de Hilbert complejo. Nuestra ``tabla mágica'' será llamada a partir de ahora, \(\mathbf{\text{función de onda}}\) \(\psi(x,t)\). Esta función de onda contendrá toda la información del sistema físico que estemos estudiando. Como en cualquier espacio vectorial, podemos definir el producto interno entre dos funciones de onda \(\psi(x)\) y \(\phi(x)\) como:
+\begin{equation}
+\langle \phi | \psi \rangle = \int_{-\infty}^{\infty} \phi^*(x) \psi(x) \, dx
+\end{equation}
+Este producto interno nos permitirá polarizar nuestros estados físicos y determinar la probabilidad de obtener un estado \(\langle \phi\rvert\) al hacer una medición en el estado \(\lvert \psi \rangle\). Una forma de ver esto, es pensar en la probabilidad bayesiana. Si tenemos dos eventos \(A\) y \(B\), la probabilidad de que ocurra \(A\) dado que ha ocurrido \(B\) se denota como \(P(A|B)\) y se calcula como:
+\begin{equation}
+P(A|B) = \frac{P(A \cap B)}{P(B)}
+\end{equation}
+En Mecánica Cuántica, la probabilidad de obtener el estado \(\langle \phi \rvert\) al medir el estado \(\lvert \psi \rangle\) se calcula como:
+\begin{equation}
+P(\phi|\psi) = \frac{|\langle \phi | \psi \rangle|^2}{(\langle \psi | \psi \rangle)^2}
+\end{equation}
+donde \(|\langle \phi | \psi \rangle|^2\) representa la probabilidad conjunta de los estados \(\phi\) y \(\psi\), y \((\langle \phi | \phi \rangle)^2\) es la normalización del estado \(\phi\).
+Además, como ya explicamos, esta función de onda podrá ser expresada como combinación lineal de infinitas funciones base ortonormales, \(\phi_n(x)\):
+\begin{equation}
+\langle \psi(x,t)\rvert = \sum_{n=1}^{\infty} c_n(t) \lvert \phi_n(x)\rangle=\sum_{n=1}^{\infty} \langle \phi_n | \psi(t) \rangle \lvert \phi_n(x)\rangle
+\end{equation}
+donde los coeficientes \(c_n(t)\) son números complejos que pueden depender del tiempo. Estos coeficientes se obtienen mediante el producto interno:
+\begin{equation}
+c_n(t) = \langle \phi_n | \psi(t) \rangle = \int_{-\infty}^{\infty} \phi_n^*(x) \psi(x,t) \, dx
+\end{equation}
+
+Además, esta función de onda ha de cumplir la condición de normalización:
+\begin{equation}
+\int_{-\infty}^{\infty} |\psi(x,t)|^2 \, dx = 1
+\end{equation}
+Esto es debido a que, según la Interpretación de Copenhague, la cantidad \(|\psi(x,t)|^2 dx\) representa la probabilidad de encontrar la partícula en el intervalo \([x, x + dx]\) en el tiempo \(t\). Por tanto, la integral sobre todo el espacio debe ser igual a 1, ya que la partícula debe encontrarse en algún lugar del espacio. Y la probabilidad de encontrar la partícula en un estado \(\phi_n\) será:
+\begin{equation}
+  P_n(t) = |c_n(t)|^2 = |\langle \phi_n | \psi(t) \rangle|^2
+\end{equation}
+
+Hasta aquí, no hemos hablado de magnitudes físicas. Simplemente hemos establecido formalmente qué tipo de objeto matemático utilizaremos para describir nuestros sistemas y sus estados. Pero, ¿qué hay de las magnitudes físicas? ¿Cómo representamos la posición, el momento, la energía\ldots de una partícula?
+
+\subsection{Postulado del Observable}
+En nuestro día a día, cuando hablamos de magnitudes físicas, como la posición, la velocidad o la energía, las entendemos como cantidades numéricas que podemos medir y que pueden, o no, cambiar con el tiempo. En Mecánica Clásica, si quieres medir la velocidad solo tienes que derivar el vector posición respecto al tiempo o para obtener la energía cinética, solo tienes que aplicar la fórmula \(E_c = \frac{1}{2}mv^2\). No obstante, en Mecánica Cuántica, toda la información de nuestro sistema lo tenemos en la función de onda \(\psi(x,t)\). Por tanto, necesitamos una forma de extraer esa información de esta función de onda. Para ello, utilizaremos unos objetos mátemáticos llamados \textbf{operadores}. Un operador es una función que toma una función como entrada y devuelve otra función como salida. Por ejemplo, el operador derivada \(\frac{d}{dx}\) toma una función \(f(x)\) y devuelve su derivada \(f'(x)\). Pero estos operadores deben cumplir ciertas propiedades para que tengan sentido físico. En particular, los operadores que representan magnitudes físicas deben ser \textbf{autoadjuntos} (o hermíticos). Esto significa que el operador es igual a su adjunto, lo cual garantiza que los valores propios del operador (los posibles resultados de una medición) sean números reales. Algunos ejemplos de operadores en Mecánica Cuántica son:
+\begin{itemize}
+    \item \textbf{Operador de posición} \(\hat{x}\): Actúa sobre una función de onda multiplicándola por la variable \(x\).
+    \begin{equation}
+    \label{eq:posicion}
+    \hat{x} \psi(x) = x \psi(x)
+    \end{equation}
+    \item \textbf{Operador de momento} \(\hat{p}\): Actúa sobre una función de onda derivándola y multiplicándola por \(-i\hbar\).
+    \begin{equation}
+    \label{eq:momento}
+    \hat{p} \psi(x) = -i\hbar \frac{d}{dx} \psi(x)
+    \end{equation}
+    \item \textbf{Operador Hamiltoniano} \(\hat{H}\): Representa la energía total del sistema y actúa sobre la función de onda según la ecuación de Schrödinger.
+    \begin{equation}
+    \label{eq:Hamiltoniano}
+    \hat{H} \psi(x) = -\frac{\hbar^2}{2m} \frac{d^2}{dx^2} \psi(x) + V(x) \psi(x)
+    \end{equation}
+\end{itemize}
+Estos operadores nos permiten extraer información física de la función de onda y predecir los resultados de las mediciones en nuestros sistemas cuánticos. 
+
+¿Y cuál será el valor medio de nuestra magnitud física representada por el operador \(\hat{A}\) en el estado \(\lvert \psi \rangle\)? Tomando intuición de la estadística, donde el valor medio de una variable aleatoria \(X\) se define como:
+\begin{equation}
+\mathbb{E}[X] = \sum_i x_i P(X = x_i) \rightarrow \int_{-\infty}^{\infty} x f(x) \, dx
+\end{equation}
+En Mecánica Cuántica, el valor medio de un observable representado por el operador \(\hat{A}\) en el estado \(\lvert \psi \rangle\) se define como:
+\begin{equation}
+\langle A \rangle = \langle \psi | \hat{A} | \psi \rangle =\sum_{n=1}^{\infty} \langle \phi_n |\hat{A}| \psi(t) \rangle\, \lvert \phi_n(x)\rangle=\sum_{n=1}^{\infty} A_n\lvert \phi_n(x)\rangle = \int_{-\infty}^{\infty} \psi^*(x) \hat{A} \psi(x) \, dx
+\end{equation}
+Esto nos da una forma de calcular el valor esperado de cualquier magnitud física en un estado cuántico dado. Y si quisiésemos calcular la varianza de un observable \(\hat{A}\) en el estado \(\lvert \psi \rangle\), podríamos hacerlo utilizando la fórmula:
+\begin{equation}
+\sigma_A^2 = \langle A^2 \rangle - \langle A \rangle^2
+\end{equation}
+donde \(\langle A^2 \rangle = \langle \psi | \hat{A}^2 | \psi \rangle\). Esto también está basado en la estadística, donde la varianza de una variable aleatoria \(X\) se define como:
+\begin{equation}
+\sigma_X^2 = \mathbb{E}[X^2] - (\mathbb{E}[X])^2
+\end{equation}
+
+\begin{prf}[Demostración de la fórmula de la varianza]
+Esto viene partiendo de la definición de varianza como la media del cuadrado de las desviaciones respecto a la media:
+\begin{equation}
+\sigma_X^2 = \mathbb{E}[(X - \mathbb{E}[X])^2] = \mathbb{E}[X^2] - (\mathbb{E}[X])^2
+\end{equation}
+Y que el valor esperado es un operador lineal, por lo que:
+\begin{equation}
+\mathbb{E}[aX + bY] = a\mathbb{E}[X] + b\mathbb{E}[Y]
+\end{equation}
+En particular, si tomamos \(\mathbb{E}[(X-\mu)^2]\) donde \(\mu = \mathbb{E}[X]\), obtenemos la fórmula de la varianza:
+\begin{equation}
+\sigma_X^2 = \mathbb{E}[(X - \mu)^2] = \mathbb{E}[X^2] + \mathbb{E}[\mu^2] - 2\mathbb{E}[X\mu] = \mathbb{E}[X^2] - \mu^2= \mathbb{E}[X^2] - (\mathbb{E}[X])^2
+\end{equation}
+\end{prf}
+
+
+
+\begin{question}{Operadores y observables}
+¿Por qué definimos los operadores \eqref{eq:posicion}-\eqref{eq:Hamiltoniano} así? ¿De dónde salen estas definiciones? Es evidente que estas definiciones no son arbitrarias y esconden detrás una profunda arquitectura matemática. En Mecánica Clásica, se enseña que las simetrías asociadas a nuestro espacio llevan consigo leyes de conservación \cite{mecanica-clasica2-2024}. Para verlo de forma intuitiva, pensemos en un operador \(\hat{T}\) de tal forma que:
+\[
+\hat{T} \lvert \psi(x)\rangle = \lvert \psi(x + a)\rangle
+\]
+Ahora obligaremos a que la ecuación de Schrödinger \eqref{eq:apuntes-Schrödinger} no cambie bajo la acción de este operador.
+\[
+\hat{T}\left(E \lvert \psi(x)\rangle\right) = \hat{T} \left( \hat{H} |\psi(x)\rangle \right) \rightarrow E \hat{T} \lvert \psi(x)\rangle = \hat{H} \hat{T} |\psi(x)\rangle
+\]
+Y esto solo será igual a:
+\[\hat{H}|\psi(x+a)\rangle =E |\psi(x+a)\rangle\]
+si \(\hat{H}\) conmuta con \(\hat{T}\):
+\[
+[\hat{H}, \hat{T}] = 0
+\]
+Que es precisamente lo que obteníamos en Mecánica Clásica al aplicar el Teorema de Noether.
+Pero además, podemos escribir \(|\psi(x+a)\rangle\) como:
+\[|\psi(x+a)\rangle = |\psi(x)\rangle + \int_{0}^{a} \partial_x \lvert \psi(x+s)\rangle \,ds\rightarrow |\psi(x+a)\rangle - |\psi(x)\rangle= \int_{0}^{a} \partial_x \lvert \psi(x+s)\rangle \,ds
+\]
+Que es equivalente a:
+\[
+\hat{T}(a)\lvert \psi(x)\rangle - \lvert \psi(x)\rangle = \int_{0}^{a} \hat{T}(s)\partial_x \lvert \psi(x)\rangle \,ds
+\]
+Y si tomamos el límite cuando \(a \to 0\), obtenemos:
+\[\lim_{a \to 0} \frac{\hat{T}(a)\lvert \psi(x)\rangle - |\psi(x)\rangle}{a} = \lim_{a \to 0} \frac{1}{a} \int_{0}^{a} \hat{T}(s)\partial_x \lvert \psi\rangle \,ds
+\]
+Pero si nos fijamos, el lado derecho es precisamente un promedio en la variable \(s\). De manera informal, podemos escribir:
+\[\lim_{a \to 0} \frac{1}{a} \int_{0}^{a} \hat{T}(s)\partial_x \lvert \psi\rangle \,ds= \hat{T}(0)\partial_x \lvert \psi(x)\rangle = \partial_x \lvert \psi(x)\rangle
+\]
+Y si nos fijamos en el lado izquierdo, vemos que es precisamente la definición de derivada respecto a \(a\) de \(\hat{T}(a)\lvert \psi(x)\rangle\) en \(a=0\):
+\[
+\hat{T}'(0)= \partial_x \lvert \psi(x)\rangle
+\]
+Ahora vamos a utilizar otra propiedad que esperamos de este operador y es que al utilizar dos veces el operador, sea equivalente a generar un desplazamiento aditivo:
+\[
+\hat{T}(a)\hat{T}(b) \lvert \psi(x)\rangle = \hat{T}(a+b) \lvert \psi(x)\rangle
+\]
+Por tanto, si calculamos la derivada respecto a \(a\):
+\[\hat{T}'(a)\lvert \psi\rangle:=\lim_{h \to 0} \frac{\hat{T}(a+h)\lvert \psi\rangle-\hat{T}(a)\lvert \psi\rangle}{h}
+\]
+Y utilizando la propiedad anterior, obtenemos:
+\[
+\hat{T}'(a)\lvert \psi\rangle=\lim_{h \to 0} \frac{\hat{T}(a)\hat{T}(h)\lvert \psi\rangle-\hat{T}(a)\lvert \psi\rangle}{h}=\lim_{h \to 0} \hat{T}(a)\frac{\hat{T}(h)\lvert \psi\rangle-\lvert \psi\rangle}{h}=\hat{T}(a)\hat{T}'(0)\lvert \psi\rangle
+\]
+Por lo que finalmente llegamos a que nuestro operador cumple con la ecuación diferencial:
+\[
+\hat{T}'(a) = \hat{T}(a)\partial_x
+\]
+cuya solución nos da la forma de nuestro operador de traslación:
+\[\hat{T}(a) = e^{a \partial_x}=\sum_{n=0}^{\infty} \frac{a^n}{n!} \partial_x^n
+\]
+
+
+Ahora bien, ¿acaso cambia la probabilidad de encontrar la partícula en un estado \(\lvert \psi \rangle\) al desplazarla una distancia \(a\)? La respuesta es no, por lo que el operador de traslación ha de ser unitario:
+\begin{equation}
+\label{eq:apuntes-unitario}
+\int_{-\infty}^{\infty} (\hat{T}(a)\lvert \psi\rangle)^\dagger(\hat{T}(a)\lvert \psi\rangle) \, dx = \int_{-\infty}^{\infty} |\psi(x+a)|^2 \, dx=1\rightarrow \hat{T}^\dagger(a)\hat{T}(a) = \hat{I}
+\end{equation}
+Siendo \(^\dagger\) el operador adjunto y \(\hat{I}\) el operador identidad. Para que se cumpla la condición \eqref{eq:apuntes-unitario}, el operador \(\partial_x\) ha de ser antihermítico:
+\[\partial_x^\dagger = -\partial_x
+\]
+Y podemos demostrar que así es. Utilizando la definición del operador adjunto e integrando por partes:
+\[\langle \phi | \partial_x \psi \rangle = \int_{-\infty}^{\infty} \phi^*(x) \partial_x \psi(x) \, dx 
+= \left[\phi^*(x)\psi(x)\right]_{-\infty}^{\infty} - \int_{-\infty}^{\infty} \partial_x\phi^*(x) \psi(x) \, dx
+\]
+Asumiendo que las funciones se anulan en el infinito, el primer término desaparece:
+\[
+= - \int_{-\infty}^{\infty} (\partial_x\phi(x))^* \psi(x) \, dx = -\langle \partial_x \phi | \psi \rangle
+\]
+Por definición del operador adjunto, tenemos que \(\langle \phi | \partial_x \psi \rangle = \langle \partial_x^\dagger \phi | \psi \rangle\), por lo que:
+\[
+\partial_x^\dagger = -\partial_x
+\]
+Hemos obtenido mucha información de la transformación, pero tenemos alguna pista de qué es lo que provoca esta transformación? 
+
+En Mecánica Clásica, las traslaciones vienen provocadas por una velocidad, por un cambio de posición. ¿Podemos ver cómo cambia nuestro sistema al variar \(a\) infinitesimalmente? Podemos verlo utilizando la expansión en series de Taylor:
+\[
+\hat{T}(a) \lvert \psi(x)\rangle = \psi(x+a) = \psi(x) + a \frac{d}{dx} \psi(x) + \mathcal{O}(a^2)
+\]
+Y si nos fijamos en el término lineal en \(a\), vemos que es precisamente la derivada respecto a \(x\). 
+
+
+\end{question}
+\subsection{Postulado de los Valores Propios}
+
+\subsection{Postulado de la Probabilidad}
+
+\subsection{Postulado de la Evolución Temporal}
+
+\newpage
+\subsection{Sistemas cuánticos simples}
+Como bien menciona Ramallo en sus apuntes \cite{cuanticaii-2026}, existen varios problemas físicos que pueden resolverse de forma exacta mediante la Mecánica Cuántica. Y que aunque sean simples, ayudan a entender conceptos de la Cuántica además de ser la base de futuros desarrollos.
+
+\subsubsection{Partícula libre}
+Para una partícula libre, el potencial \(V(x)\) es cero en todo el espacio. Por tanto, la ecuación de Schrödinger dependiente del tiempo \eqref{eq:apuntes-Schrödinger} se simplifica a:
+\begin{equation}
+i\hbar \frac{\partial}{\partial t} \psi(x,t) = -\frac{\hbar^2}{2m} \frac{\partial^2}{\partial x^2} \psi(x,t)
+\end{equation}
+Que si hacemos separación de variables, obtenemos:
+\begin{equation}
+\psi(x,t) = \phi(x) T(t)
+\end{equation}
+Sustituyendo en la ecuación de Schrödinger, obtenemos:
+\begin{equation}
+i\hbar \phi(x) \frac{dT(t)}{dt} = -\frac{\hbar^2}{2m} T(t) \frac{d^2\phi(x)}{dx^2}
+\end{equation}
+Dividiendo ambos lados por \(\phi(x) T(t)\), obtenemos:
+\begin{equation}
+i\hbar \frac{1}{T(t)} \frac{dT(t)}{dt} = -\frac{\hbar^2}{2m} \frac{1}{\phi(x)} \frac{d^2\phi(x)}{dx^2}
+\end{equation}
+Como el lado izquierdo depende solo de \(t\) y el derecho solo de \(x\), ambos lados deben ser iguales a una constante, que llamaremos \(E\):
+\begin{equation}
+i\hbar \frac{1}{T(t)} \frac{dT(t)}{dt} = E
+\end{equation}
+La parte temporal se resuelve fácilmente:
+\begin{equation}
+\frac{dT(t)}{dt} = -\frac{iE}{\hbar} T(t) \rightarrow T(t) = T(0) e^{-\frac{iE}{\hbar} t}
+\end{equation}
+Y la parte espacial nos da la ecuación de onda estacionaria:
+\begin{equation}
+-\frac{\hbar^2}{2m} \frac{d^2\phi(x)}{dx^2} = E \phi(x)
+\end{equation}
+Que tiene como solución general:
+\begin{equation}
+\phi(x) = A e^{ikx} + B e^{-ikx}
+\end{equation}
+donde \(k = \frac{\sqrt{2mE}}{\hbar}\). Por tanto, la solución completa para una partícula libre es:
+\begin{equation}
+\label{eq:apuntes-particula-libre}
+\psi(x,t) = \left( A e^{ikx} + B e^{-ikx} \right) e^{-\frac{iE}{\hbar} t}
+\end{equation}
+Esta solución representa una superposición de dos ondas planas que se propagan hacia \(x\) con amplitud A y hacia \(-x\) con amplitud B. Podemos definir además una corriente de probabilidad asociada a esta función de onda:
+\begin{equation}
+\label{eq:apuntes-corriente-probabilidad}
+J(x,t) = \frac{\hbar}{m} \text{Im} \left( \psi^*(x,t) \frac{\partial}{\partial x} \psi(x,t) \right)
+\end{equation}
+Que para el caso particular de ondas planas, las corrientes de probabilidad son:
+\begin{equation}
+J_{+} = \frac{\hbar k}{m} |A|^2, \quad J_{-} = -\frac{\hbar k}{m} |B|^2
+\end{equation}
+Podemos expresar la corriente en función de la densidad de probabilidad \(\rho(x,t) = |\psi(x,t)|^2\):
+\begin{equation}
+  J_{\pm} = \pm \frac{\hbar k}{m} \rho_{\pm}
+\end{equation}
+Pero hemos de notar que la función de onda \eqref{eq:apuntes-particula-libre} no tiende a cero para \(\left\lvert x \right\rvert \to \infty\), lo que implica que no es una función de cuadrado integrable y, por tanto, no puede ser normalizada. Además, al saber exactamente el número de onda \(k\), tenemos una incertidumbre nula en el momento \(p = \hbar k\), lo que implica una incertidumbre infinita en la posición, según el principio de incertidumbre de Heisenberg. Es decir, la partícula está completamente deslocalizada en el espacio. Sin embargo, es posible utilizar ondas planas para construir paquetes de ondas. Si consideramos una superposición de infinitas ondas planas, obtenemos una forma integral que puede recordarnos a la transformada de Fourier:
+\begin{equation}
+\psi(x,t) = \int_{-\infty}^{\infty} A(k)\phi(k) e^{i(kx - \omega t)} \, dk
+\end{equation}
+
+
+
+\subsubsection{Potencial escalón}
+
+Pasemos ahora a un caso un poco más interesante, el potencial escalón. Este potencial se define como:
+\begin{equation}
+V(x) = \begin{cases}0, & x < 0 \\
+V_0, & x \geq 0 \end{cases}
+\end{equation}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{pasted-images/escalon.png}
+\caption{Potencial escalón}
+\label{fig:escalon}
+\end{figure}
+Consideremos la solución estacionaria de la ecuación de Schrödinger para una partícula que incide desde la izquierda con energía \(E\):
+\begin{equation}
+  -\frac{\hbar^2}{2m} \frac{d^2\phi(x)}{dx^2} + V(x) \phi(x) = E \phi(x)
+\end{equation}
+Dividimos el espacio en dos regiones:
+\begin{itemize}
+    \item Región I (\(x < 0\)): Aquí, \(V(x) = 0\), por lo que la ecuación de Schrödinger se reduce a:
+    \begin{equation}
+    -\frac{\hbar^2}{2m} \frac{d^2\phi_I(x)}{dx^2} = E \phi_I(x)
+    \end{equation}
+    La solución general es:
+    \begin{equation}
+    \phi_I(x) = A e^{ikx} + B e^{-ikx}
+    \end{equation}
+    donde \(k = \frac{\sqrt{2mE}}{\hbar}\).
+    
+    \item Región II (\(x \geq 0\)): Aquí, \(V(x) = V_0\), por lo que la ecuación de Schrödinger es:
+    \begin{equation}
+    -\frac{\hbar^2}{2m} \frac{d^2\phi_{II}(x)}{dx^2} + V_0 \phi_{II}(x) = E \phi_{II}(x)
+    \end{equation}
+    La solución general depende de si \(E > V_0\) o \(E < V_0\):
+    \begin{itemize}
+        \item Si \(E > V_0\):
+        \begin{equation}
+        \phi_{II}(x) = C e^{iqx} + D e^{-iqx}
+        \end{equation}
+        donde \(q = \frac{\sqrt{2m(E - V_0)}}{\hbar}\).
+        
+        \item Si \(E < V_0\):
+        \begin{equation}
+        \phi_{II}(x) = F e^{-\kappa x} + G e^{\kappa x}
+        \end{equation}
+        donde \(\kappa = \frac{\sqrt{2m(V_0 - E)}}{\hbar}\).
+    \end{itemize}
+\end{itemize}
+Para determinar las constantes \(A\), \(B\), \(C\), \(D\), \(F\) y \(G\), aplicamos las condiciones de continuidad de la función de onda y su derivada en \(x = 0\). Esto es debido a que la función de onda debe ser continua y diferenciable en todo el espacio para poder representar un estado físico válido.
+\begin{equation}
+\phi_I(0) = \phi_{II}(0)
+\end{equation}
+\begin{equation}
+\frac{d\phi_I}{dx}\bigg|_{x=0} = \frac{d\phi_{II}}{dx}\bigg|_{x=0}
+\end{equation}
+Estas condiciones nos permiten resolver para las constantes y determinar los coeficientes de reflexión y transmisión de la partícula al interactuar con el potencial escalón. Analizaremos ambos casos (cuando \(E > V_0\) y cuando \(E < V_0\)) en detalle para entender el comportamiento de la partícula en cada situación.
+Primeramente, comencemos con el caso \(E > V_0\). En este caso, la partícula tiene suficiente energía para superar el potencial escalón. Aplicando las condiciones de continuidad en \(x = 0\), obtenemos:
+\begin{equation}
+A + B = C + D
+\end{equation}
+\begin{equation}
+ik(A - B) = iq(C - D)
+\end{equation}
+Estas dos ecuaciones nos permiten resolver para las constantes \(B\) y \(C\) en términos de \(A\) y \(D\). Asumiendo que no hay onda incidente desde la derecha, es decir, \(D = 0\), podemos expresar las constantes restantes como:
+\begin{equation}
+B = \frac{k - q}{k + q} A
+\end{equation}
+\begin{equation}
+C = \frac{2k}{k + q} A
+\end{equation}
+Es decir, nos quedan en función de \(A\) únicamente. Podemos escoger \(A=1\) sin pérdida de generalidad, dado que las ondas planas ya vimos que no pueden ser normalizadas.
+Ahora, podemos calcular los coeficientes de reflexión \(R\) y transmisión \(T\) como:
+\begin{equation}
+  R= \left\lvert \frac{J_{1}^-}{J_{1}^+} \right\rvert= \left\lvert \frac{B}{A} \right\rvert^2 = \left( \frac{k - q}{k + q} \right)^2
+\end{equation}
+\begin{equation}
+  T= \left\lvert \frac{J_{2}^+}{J_{1}^+} \right\rvert= \frac{q}{k} \left\lvert \frac{C}{A} \right\rvert^2 = \frac{4kq}{(k + q)^2}
+\end{equation}
+Donde \(J_{1}^+\) es la corriente de probabilidad de la onda incidente, \(J_{1}^-\) la de la onda reflejada y \(J_{2}^+\) la de la onda transmitida. Podemos verificar que se cumple la conservación de la probabilidad:
+\begin{equation}
+R + T = 1
+\end{equation}
+Ahora, consideremos el caso \(E < V_0\). En este caso, la partícula no tiene suficiente energía para superar el potencial escalón y se produce un fenómeno conocido como efecto túnel. Aplicando las condiciones de continuidad en \(x = 0\), obtenemos:
+\begin{equation}
+A + B = F + G
+\end{equation}
+\begin{equation}
+ik(A - B) = -\kappa(F - G)
+\end{equation}
+En este caso, para evitar que la función de onda diverja cuando \(x \to \infty\), debemos imponer que \(G = 0\). Por tanto, podemos resolver para las constantes \(B\) y \(F\) en términos de \(A\):
+\begin{equation}
+B = \frac{ik + \kappa}{ik - \kappa} A
+\end{equation}
+\begin{equation}
+F = \frac{2ik}{ik - \kappa} A
+\end{equation}
+Nuevamente, podemos calcular el coeficiente de reflexión \(R\) como:
+\begin{equation}
+R = \left\lvert \frac{B}{A} \right\rvert^2 = \left( \frac{k^2 + \kappa^2}{k^2 + \kappa^2} \right)^2 = 1
+\end{equation}
+En este caso, el coeficiente de transmisión \(T\) es cero, ya que la partícula no puede superar el potencial escalón. Sin embargo, la función de onda en la región II no es nula, lo que indica que existe una probabilidad finita de encontrar la partícula en esa región, a pesar de que su energía sea menor que el potencial. Este fenómeno se hace más evidente en el caso de la barrera de potencial, que veremos más tarde.
+
+\subsubsection{Pozo de potencial infinito}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.5\linewidth]{pasted-images/pozo.png}
+\caption{Pozo de potencial infinito}
+\label{fig:pozo}
+\end{figure}
+Consideremos ahora un pozo de potencial infinito, definido como:
+\begin{equation}
+V(x) = \begin{cases}0, & 0 < x < L \\
+\infty, & \text{en otro caso} \end{cases}
+\end{equation}
+La ecuación de Schrödinger independiente del tiempo en la región donde el potencial es cero (\(0 < x < L\)) es:
+\begin{equation}
+-\frac{\hbar^2}{2m} \frac{d^2\phi(x)}{dx^2} = E \phi(x)
+\end{equation}
+La solución general es:
+\begin{equation}
+\phi(x) = A \sin(kx) + B \cos(kx)
+\end{equation}
+donde \(k = \frac{\sqrt{2mE}}{\hbar}\).
+Dado que el potencial es infinito (mayor que cualquier energía finita) fuera del intervalo \([0, L]\), la función de onda debe será nula en cualquier punto fuera de este intervalo. Pero es que además, la función de onda ha de ser continua, por lo que:
+\begin{equation}
+\phi(0) = 0 \rightarrow B = 0
+\end{equation}
+\begin{equation}
+\phi(L) = 0 \rightarrow A \sin(kL) = 0 \rightarrow kL = n\pi, \quad n = 1, 2, 3, \ldots
+\end{equation}
+Es decir, la cuantización de la energía viene dada por:
+\begin{equation}
+E_n = \frac{\hbar^2 k^2}{2m} = \frac{n^2 \pi^2 \hbar^2}{2mL^2}, \quad n = 1, 2, 3, \ldots
+\end{equation}
+Las funciones de onda normalizadas correspondientes a estos niveles de energía son:
+\begin{equation}
+\phi_n(x) = \sqrt{\frac{2}{L}} \sin\left(\frac{n\pi x}{L}\right), \quad n = 1, 2, 3, \ldots
+\end{equation}
+La cuantización de los estados viene dada por las condiciones de frontera de forma natural. Como las frecuencias permitidas en una cuerda fija en ambos extremos, las energías permitidas de una partícula atrapada en un pozo de potencial también son discretas.
+
+\begin{exe}
+\label{exe:apuntes-x,p-promedios}
+Calcular los valores medios de posición y momento para los estados estacionarios del pozo de potencial infinito.
+\begin{sol}
+Para calcular el valor medio de la posición \(\langle x \rangle\) en el estado \(n\), utilizamos la función de onda normalizada \(\phi_n(x)\):
+\begin{equation}
+\langle x \rangle = \int_{0}^{L} \phi_n^*(x) x \phi_n(x) \, dx = \int_{0}^{L} \left( \sqrt{\frac{2}{L}} \sin\left(\frac{n\pi x}{L}\right) \right)^2 x \, dx
+\end{equation}
+Calculando la integral, obtenemos:
+\begin{equation}
+\langle x \rangle = \frac{2}{L} \int_{0}^{L} x \sin^2\left(\frac{n\pi x}{L}\right) \, dx = \frac{L}{2}
+\end{equation}
+Hecho que no nos sorprende, porque la función de onda es simétrica respecto al centro del pozo.
+Ahora, para calcular el valor medio del momento \(\langle p \rangle\), utilizamos el operador de momento \(\hat{p} = -i\hbar \frac{d}{dx}\):
+\begin{equation}
+\langle p \rangle = \int_{0}^{L} \phi_n^*(x) \hat{p} \phi_n(x) \, dx = -i\hbar \int_{0}^{L} \phi_n^*(x) \frac{d}{dx} \phi_n(x) \, dx
+\end{equation}
+Calculando la derivada y la integral, obtenemos:
+\begin{equation}
+\langle p \rangle = -i\hbar \int_{0}^{L} \left( \sqrt{\frac{2}{L}} \sin\left(\frac{n\pi x}{L}\right) \right) \left( \sqrt{\frac{2}{L}} \frac{n\pi}{L} \cos\left(\frac{n\pi x}{L}\right) \right) \, dx = 0
+\end{equation}
+Esto también es esperado, dado que podemos imaginarnos que la partícula está rebotando entre las paredes del pozo, sin una dirección preferente de movimiento.
+\end{sol}
+
+\end{exe}
+
+
+
+
+\subsubsection{Potencial armónico}
+\begin{equation}
+\label{eq:apuntes-test}
+\lim_{x \to \infty} \sum_{i=1}^{x} 1/i^2=
+\end{equation}
+
+
+
+
+
+
+
+\printbibliography
+\end{document}

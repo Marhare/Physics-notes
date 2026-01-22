@@ -1,0 +1,601 @@
+\documentclass{article}
+
+% Language setting
+% Replace `english' with e.g. `spanish' to change the document language
+\usepackage[spanish]{babel}
+
+% Set page size and margins
+% Replace `letterpaper' with `a4paper' for UK/EU standard size
+\usepackage[letterpaper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Useful packages
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{uni-theorems}
+\usepackage{booktabs}
+\usepackage{placeins}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\UniInitFancy
+\UniPage
+
+
+\title{Laboratorio de Electrodinámica}
+\author{Martín Alberto Häderli Revuelta}
+
+\begin{document}
+\maketitle
+
+
+Todas las prácticas de este laboratorio han sido realizadas en el Laboratorio de Electrodinámica de la Universidad de Santiago de Compostela, usando los guiones proporcionados por el profesorado \cite{tecnicas}.
+\section{Guías de ondas}
+\subsection{Introducción}
+
+
+Durante todas las prácticas de Electrodinámica hasta ahora, hemos aprendido sobre los usos de las ondas electromagnéticas. Desde calentar los alimentos hasta ser la base del actual sistema de telecomunicaciones. Haya donde miremos, todo serán ondas electromagnéticas.\footnote{La luz también es una onda electromagnética.}
+Sin embargo, las ondas electromagnéticas naturalmente se propagan en todas direcciones. No resulta útil enviar ondas de microondas en todas las direcciones cuando solo nos interesa una. Entonces, ¿existe alguna forma de provocar que las ondas electromagnéticas no se desvíen de un camino concreto?
+Pues este será nuestro objetivo durante esta serie de experimentos, en los que estudiaremos las \textbf{guías de ondas}.
+
+
+\subsection{Fundamento teórico}
+Una guía de ondas es una estructura hueca recubierta de uno o varios conductores que tiene simetría traslacional. Es decir, nos interesa una estructura por la que las ondas, mientras se desplazan, no cambien su comportamiento. Además, las paredes conductoras evitarán que la onda salga de la guía y aunque no podamos evitar pérdidas, estas serán pequeñas. Esto es consecuencia de que el campo eléctrico dentro de un conductor ideal es siempre nulo, por lo que, para cumplirse la condición de contorno, las ondas electromagnéticas salen fuertemente reflejadas en una incidencia contra las paredes. Sin embargo, no todos los modos de vibración son solución de las ecuaciones de Maxwell y a su vez se ajustan a las condiciones de contorno. A pesar de esto, sigue habiendo infinitas posibles soluciones. Podemos destacar dos principales modos de propagación: ondas TE y ondas TM, dependiendo de si es el campo E o H el que es transversal a la dirección de propagación de la guía. La frecuencia mínima para que se propague un modo $TE_{mn}$, se denomina frecuencia de corte $\nu_{c}$:
+\begin{equation}
+\label{eq:electrodina-fc}
+f_{c}=\frac{1}{2\sqrt{\mu \epsilon}} \sqrt{\frac{m^2}{a^2}+\frac{n^2}{b^2}}
+\end{equation}
+Pero hay otro problema. Si tenemos una onda con una frecuencia superior a la de corte para una onda $TE_{mn}$, también tendremos una onda válida para los modos inferiores. Por este motivo es por el cual la mayoría de guías están diseñadas para transmitir únicamente en el modo más bajo, también denominado modo fundamental (que se corresponde a m=1, n=0). Sin embargo, esta frecuencia está asociada a un número de onda, y a una longitud de onda. Uno podría pensar que la longitud de onda será la misma que en el vacío, pues la guía puede estar hueca, pero esto no es así. Al entrar en la guía, la onda se reflejará en las paredes. Por razones relacionadas con la interferencia entre ondas, se genera una nueva onda que es la que se transmite por la guía. 
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{pasted-images/d.png}
+\caption{La idea de Feynman sobre la guía de ondas como un conjunto de antenas de campo E.}
+\label{fig:d}
+\end{figure}
+
+
+
+
+En su libro \cite{feymannII}, Feynman reinterpreta el problema y lo piensa la guía como un problema equivalente al de un número infinito de antenas de campo E. Siendo precisamente la longitud de onda de corte aquella para la cual se produce interferencia destructiva entre las ondas enviadas por sondas contiguas, mientras que las longitudes de onda mayores hacen que se formen nuevos frentes de onda en la guía, generando así una nueva onda. Esta onda tendrá un número de onda asociado:
+\begin{equation}
+\label{eq:electrodina-beta}
+\beta_z^2=\beta^2-\beta_c^2
+\end{equation}
+Donde $\beta $ es el número de onda en el vacío, $\beta_c$ es el número de onda de corte y $\beta_z$ es el número de onda en la guía. Consecuentemente, la nueva longitud de onda es:
+\begin{equation}
+\label{eq:electrodina-lambda}
+\lambda_g=\frac{2\pi}{\beta_z}=\frac{c}{\sqrt{\epsilon_r \mu_r (f^2-f_c^2)}}  
+\end{equation}
+
+\FloatBarrier
+Finalmente, para calcular la efectividad de nuestras guías haremos uso de dos coeficientes: el SWR y el coeficiente de reflexión. 
+\begin{equation}
+\label{eq:electrodina-swr}
+SWR=\sqrt{\frac{\tilde{V}_{max}}{\tilde{V}_{min}}}
+\end{equation}
+
+\begin{equation}
+\label{eq:electrodina-r}
+r=\frac{V_{-}}{V_{+}}=\frac{\tilde{V}_{max}-\tilde{V}_{min}}{\tilde{V}_{max}+\tilde{V}_{min}}
+\end{equation}
+
+Donde \(\tilde{V}_{\max}\) es el valor medio de los máximos de la onda estacionaria y \(\tilde{V}_{\min}\) el valor medio de los mínimos.
+
+
+
+\FloatBarrier
+\subsection{Experimentos}
+\subsubsection{Guía cortocircuitada}
+En este experimento, estudiaremos qué ocurre cuando bloqueamos una guía con otra pared metálica. Según hemos visto, teóricamente deberíamos encontrarnos con que la onda electromagnética se reflejará completamente y, por tanto, al interferir con la onda incidente, se formará una onda estacionaria.
+
+Además, debemos recordar que nuestra forma de medir el campo es a través de una sonda de campo E vertical, es decir, que los valores que obtendremos serán en realidad proporcionales al cuadrado del campo. De igual forma, la distancia entre dos máximos/mínimos es el doble que la longitud de onda de E en la guía.
+
+Para el caso de la guía cortocircuitada (tapada), el coeficiente de reflexión de la onda será r=-1. Consecuentemente, la onda reflejada tendrá un desfase de $\pi$. Si medimos los máximos y mínimos de la onda estacionaria, nos encontramos con lo siguiente:
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.75\linewidth]{pasted-images/v2.png}
+\caption{Guía cortocircuitada}
+\label{fig:v2}
+\end{figure}
+
+Podemos observar en la gráfica que los máximos y mínimos no están perfectamente equiespaciados, ni tampoco tienen la misma amplitud. Los motivos por los cuales ocurra esto son variados. En primer lugar, uno podría atribuir este fenómeno a una posible atenuación, cosa que queda descartada por varios motivos:
+\begin{enumerate}
+    \item Los picos no tienen amplitudes decrecientes.
+    \item Existen dos variaciones muy pronunciadas (5.85, 19.1 cm).
+\end{enumerate}
+Por otro lado, está la posibilidad de que sean simplemente interferencias producidas por ondas externas que logran adentrarse en la guía. Pero para hacer un análisis correcto habría que realizar medidas sobre el grosor de la guía y su conductividad, para así poder deducir cuales son las frecuencias que podría entrar y si existían fuentes cercanas de estas frecuencias. Por lo que, únicamente podríamos explicar esto como una combinación de una pequeña atenuación, interferencias y también, efectos de borde en las uniones entre los módulos de la guía. Richard Feynman nos cuenta en \cite{feymannII} que:
+\textit{``such connections can, however, cause serious energy losses, because the surface currents must flow across the joint, which may have a relatively high resistance.``}
+En cambio, él propone un nuevo tipo de unión que ayudaría a reducir las pérdidas en la guía.
+
+\begin{figure}[!hb]
+\centering
+\includegraphics[width=0.75\linewidth]{pasted-images/fey.png}
+\caption{Propuesta de Feynman para unión de guías}
+\label{fig:fey}
+\end{figure}
+
+Si volvemos a nuestro experimento y calculamos la longitud de onda de la onda E original, obtenemos que esta es:
+\[\lambda=(4.364 \pm 0.010)\,\mathrm{cm}\]
+
+
+Si la guía estuviese rellena de un material dieléctrico en vez de aire, la velocidad de propagación de la onda cambiaría y, por tanto, la longitud de onda también. Para ver cómo cambia, podemos usar la ecuación \eqref{eq:electrodina-lambda} sustituyendo $\epsilon$ por el valor de característico del nuevo material.
+
+Conociendo la frecuencia de corte de la guía (6.562 GHz), también somos capaces de calcular la frecuencia de la onda, y a su vez, de la velocidad con la que se propaga. Para ello utilizamos la ecuación \eqref{eq:electrodina-lambda} despejando la frecuencia:
+\begin{equation}
+\label{eq:electrodina-fc2}
+f=\sqrt{f_c^2+\frac{c^2}{\lambda_g^2}}
+\end{equation}
+Despreciando la incertidumbre en la longitud de onda, obtenemos que la frecuencia de la onda es aproximadamente: $f=9.504 GHz$.
+
+
+
+
+Finalmente, antes de pasar a la guía abierta, estudiaremos qué relación existe entre las ondas que conforman la estacionaria mediante el \textit{Stationary Wave Relation} (SWR)
+\[SWR=(4.796 \pm 1.791)\]
+
+Siendo el coeficiente de reflexión:
+\[r=(0.917 \pm 0.060)\]
+
+\FloatBarrier
+Y a estas alturas, cabría esperar preguntarse por qué el valor de r no es -1. Esto se debe a que estamos midiendo el módulo del campo eléctrico, y, por tanto, no podemos distinguir entre una onda reflejada con desfase $\pi$ o sin él. Por lo que el valor de r que obtenemos es el valor absoluto del coeficiente de reflexión real. También es necesario destacar que el valor de lambda obtenido implicaría velocidades superlumínicas, pero es necesario tener cuidado al interpretar este resultado. La velocidad que calcularíamos en ese caso sería la velocidad de fase, que efectivamente puede superar a la de la luz. Sin embargo, no se violan los Principios de la Relatividad, dado que la velocidad a la que se transporta la energía es la velocidad de grupo, que siempre es menor que c.
+
+\FloatBarrier
+\subsubsection{Guía abierta}
+A continuación, también se estudió la guía abierta, que da directamente al aire. En este caso, esperamos que el coeficiente de reflexión idealmente sea de r=1. Por tanto, se formará de nuevo una estacionaria. Sin embargo, nos interesa estudiar este sistema como intento primitivo de antena, que nos permita irradiar campo. Por lo que también estudiaremos el SWR de tal forma que podamos apreciar cuán bueno es este sistema como antena. Al interesarnos que la mayoría del campo se emita, esperaremos un campo reflejado menor, y consecuentemente, un SWR próximo a 1.
+
+Si representamos los máximos y mínimos de la estacionaria:
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.75\linewidth]{pasted-images/v3.png}
+\caption{Guía abierta}
+\label{fig:v3}
+\end{figure}
+
+
+Si calculásemos la longitud de onda obtendríamos:
+\[\lambda=(4.279 \pm 0.010)\,\mathrm{cm}\]
+Además, si obtenemos el SWR veremos que:
+\[SWR=(1.31218 \pm 0.03851)\]
+Y el coeficiente de reflexión:
+\[r=(0.265 \pm 0.027)\]
+
+Aquí podemos observar que el valor de SWR ha disminuido considerablemente, lo cual indica que la onda reflejada es menor. Por tanto, el sistema está irradiando mejor el campo electromagnético que en el caso anterior. Sin embargo, el valor de r sigue indicando que aún hay bastante onda reflejada.
+
+
+\FloatBarrier
+\subsubsection{Guía adaptada}
+Si en vez de dejar la guía directamente en contacto con el aire, colocamos una bocina, la teoría nos dice que
+obtendremos mejores resultados. Esto es debido a que de alguna forma estamos variando ligeramente la impedancia característica
+del medio hasta llegar a la del aire.
+
+Si volvemos a realizar las medidas de máximos y mínimos de voltaje, obtenemos lo siguiente:
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.75\linewidth]{pasted-images/v1.png}
+\caption{Guía adaptada con bocina}
+\label{fig:v1}
+\end{figure}
+
+
+Al volver a calcular la longitud de onda de la onda, obtenemos que esta es:
+\[\lambda=(4.167 \pm 0.012)\,\mathrm{cm}\]
+Y el valor de SWR da:
+\[SWR=(1.17835 \pm 0.04258)\]
+Y el coeficiente de reflexión:
+\[r=(0.163 \pm 0.035)\]
+
+Podemos observar que la amplitud de los máximos y mínimos disminuye, por lo que la onda reflejada es menor. Es decir, el sistema irradia mejor el campo electromagnético al exterior. Esto se puede apreciar comparando el valor de r con el obtenido en la guía abierta sin bocina. Efectivamente, el valor de r ha disminuido, lo cual indica que la onda reflejada es menor. Por tanto, el sistema está irradiando mejor el campo electromagnético al exterior.
+
+Luego también estudiamos la adaptación de la guía mediante el uso de un sintonizador, el cual nos permite variar la impedancia de un extremo de la guía. Nosotros nos fijamos en un máximo y variamos la impedancia hasta minimizar su valor. Si calculamos el SWR, obtenemos:
+\[SWR=(1.6583 \pm 0.5514)\]
+El cual no es mejor a los obtenidos anteriormente. Esto puede ser causa de no haber escogido con precisión el máximo o de que no terminamos de adaptar la guía correctamente.
+
+\FloatBarrier
+\subsubsection{Propagación de ondas en el aire}
+En esta parte de la práctica, se estudió la propagación de ondas en el aire. Para ello, se utilizó una guía de ondas adaptada (es decir, con bocina) y se colocó a unos 20 centímetros un disco reflector. De esta forma, se esperaba que la onda se reflejase en el disco y volviese a la guía, generando una onda estacionaria. Al medir los máximos y mínimos de la onda estacionaria, se obtuvo lo siguiente:
+
+Si calculamos la longitud de onda, obtenemos:
+\[\lambda=(2.900 \pm 0.047)\,\mathrm{cm}\]
+Este resultado está dentro de lo que cabemos esperar, ya que la longitud de la onda en el aire debería ser similar a la del vacío (3 cm). La pequeña diferencia puede deberse a errores de medida o a pequeñas variaciones en la temperatura o presión del aire.
+
+Además, podemos analizar si existe algún tipo de atenuación en la onda al propagarse por el aire. Para ello, podemos observar si los máximos y mínimos van decreciendo a medida que nos alejamos del emisor. En la práctica, utilizamos una guía adaptada con bocina y un receptor con bocina también. A continuación, fuimos variando la distancia entre ambos y midiendo el voltaje recibido. Si representamos los datos obtenidos, tenemos lo siguiente:
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{pasted-images/dec1.png}
+\caption{Decaimiento de la onda con bocinas}
+\label{fig:dec1}
+\end{figure}
+
+
+Donde hemos ajustado a un polinomio de potencias negativas de la forma:
+\[V(d)= \frac{A}{x} +\frac{B}{x^2} +\frac{C}{x^3} +D\]
+Con los siguientes parámetros:
+\begin{itemize}
+    \item $A=(1.44 \pm 0.66)\,\mathrm{Vm}$
+    \item $B=(-2.8 \pm 1.9)\,\mathrm{Vm^2}$
+    \item $C=(1.8 \pm 1.3)\,\mathrm{Vm^3}$
+    \item $D=(0.056 \pm 0.037)\,\mathrm{V}$
+\end{itemize}
+Este ajuste viene motivado porque, al tratarse del campo cerca de la antena, la expresión de este campo se vuelve más compleja. También se han intentado utilizar ajustes que incluyesen términos exponenciales (atenuación), pero no se han obtenido buenos resultados.
+
+
+Luego, medimos el valor para la guía abierta, es decir, sin bocina a una distancia de 30 cm. El valor obtenido fue de $23 \pm 5$ mV. Que es considerablemente menor al valor que se obtuvo en la guía con bocina.
+
+Finalmente, repetimos el experimento pero con ambos dispositivos (emisor y receptor) sin bocina. En este caso, los valores obtenidos fueron los siguientes:
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{pasted-images/dec2.png}
+\caption{Decaimiento de la onda sin bocinas}
+\label{fig:dec2}
+\end{figure}
+
+
+Los parámetros del ajuste fueron:
+\begin{itemize}
+    \item $A=(0.87 \pm 0.66)\,\mathrm{Vm}$
+    \item $B=(-1.9 \pm 1.9)\,\mathrm{Vm^2}$
+    \item $C=(1.4 \pm 1.3)\,\mathrm{Vm^3}$
+    \item $D=(-0.022 \pm 0.037)\,\mathrm{V}$
+\end{itemize}
+
+Podemos ver que en ambos ajustes el término constante es significativamente menor al del resto de sumandos. Además, podemos observar que los valores obtenidos tienen alta incertidumbre asociada, lo cual indica que el ajuste tampoco es muy preciso. No obstante, nos permite apreciar la complejidad de los campos irradiados en la vecindad de las fuentes.
+
+\FloatBarrier
+\subsubsection{Medios con pérdidas}
+Por último, se estudió la propagación de ondas en medios con pérdidas. Para ello, se colocaron diferentes materiales entre el emisor y el receptor, y se midió la atenuación que sufría la onda al atravesarlos. Los datos obtenidos fueron los siguientes:
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{ll}
+\hline
+Material & V (V) \\
+\hline
+\hline
+polarizador, barras horizontales & $(0.07 \pm 0.05)$ \\
+\hline
+polarizador, barras verticales & $(0.00 \pm 0.05)$ \\
+\hline
+marron pvc & $(0.07 \pm 0.05)$ \\
+\hline
+gris pvc & $(0.08 \pm 0.05)$ \\
+\hline
+pvc transparente & $(0.07 \pm 0.05)$ \\
+\hline
+aire & $(0.09 \pm 0.05)$ \\
+\hline
+\hline
+\end{tabular}
+\end{table}
+
+Donde podemos apreciar que para el polarizador con las barras verticales, la atenuación es máxima, ya que la onda está polarizada verticalmente y el polarizador se encarga de reflejar toda la onda incidente.
+
+
+\subsection{Conclusiones}
+Durante este conjunto de prácticas, hemos aprendido sobre el comportamiento de las ondas electromagnéticas en las guías de ondas. Hemos visto cómo se irradian y transportan las ondas. Dentro de las incertidumbres experimentales, hemos podido comprobar de forma cualitativa los conceptos teóricos aprendidos en el laboratorio y en la asignatura de Electrodinámica. En términos generales, observamos que los coeficientes r y SWR son capaces de describir cuán eficaz es una guía para irradiar ondas electromagnéticas. Vimos además que las ondas sufren una atenuación al propagarse por distintos materiales, incluido el aire y finalmente observamos cómo afecta la polarización a la propagación de las ondas.
+\FloatBarrier
+\clearpage
+\subsubsection{Datos experimentales}
+
+\begin{table}[htbp]
+\centering
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\begin{tabular}{ll}
+\hline
+x (cm) & V (V) \\
+\hline
+\hline
+$(3.65 \pm 0.05)$ & $(0.20 \pm 0.05)$ \\
+\hline
+$(3.90 \pm 0.05)$ & $(0.23 \pm 0.05)$ \\
+\hline
+$(4.80 \pm 0.05)$ & $(0.02 \pm 0.05)$ \\
+\hline
+$(5.85 \pm 0.05)$ & $(0.24 \pm 0.05)$ \\
+\hline
+$(7.00 \pm 0.05)$ & $(0.01 \pm 0.05)$ \\
+\hline
+$(8.10 \pm 0.05)$ & $(0.19 \pm 0.05)$ \\
+\hline
+$(9.20 \pm 0.05)$ & $(0.01 \pm 0.05)$ \\
+\hline
+$(10.30 \pm 0.05)$ & $(0.17 \pm 0.05)$ \\
+\hline
+$(11.40 \pm 0.05)$ & $(0.01 \pm 0.05)$ \\
+\hline
+$(12.40 \pm 0.05)$ & $(0.18 \pm 0.05)$ \\
+\hline
+$(13.60 \pm 0.05)$ & $(0.01 \pm 0.05)$ \\
+\hline
+$(14.65 \pm 0.05)$ & $(0.17 \pm 0.05)$ \\
+\hline
+$(15.75 \pm 0.05)$ & $(0.01 \pm 0.05)$ \\
+\hline
+$(16.90 \pm 0.05)$ & $(0.16 \pm 0.05)$ \\
+\hline
+$(18.00 \pm 0.05)$ & $(0.01 \pm 0.05)$ \\
+\hline
+$(19.10 \pm 0.05)$ & $(0.18 \pm 0.05)$ \\
+\hline
+$(20.15 \pm 0.05)$ & $(0.01 \pm 0.05)$ \\
+\hline
+$(20.50 \pm 0.05)$ & $(0.12 \pm 0.05)$ \\
+\hline
+\hline
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\begin{tabular}{ll}
+\hline
+x (cm) & V (V) \\
+\hline
+\hline
+$(3.65 \pm 0.05)$ & $(0.16 \pm 0.05)$ \\
+\hline
+$(3.75 \pm 0.05)$ & $(0.18 \pm 0.05)$ \\
+\hline
+$(4.20 \pm 0.05)$ & $(0.14 \pm 0.05)$ \\
+\hline
+$(5.60 \pm 0.05)$ & $(0.26 \pm 0.05)$ \\
+\hline
+$(6.25 \pm 0.05)$ & $(0.17 \pm 0.05)$ \\
+\hline
+$(7.35 \pm 0.05)$ & $(0.26 \pm 0.05)$ \\
+\hline
+$(8.55 \pm 0.05)$ & $(0.11 \pm 0.05)$ \\
+\hline
+$(9.86 \pm 0.05)$ & $(0.19 \pm 0.05)$ \\
+\hline
+$(10.80 \pm 0.05)$ & $(0.11 \pm 0.05)$ \\
+\hline
+$(11.80 \pm 0.05)$ & $(0.20 \pm 0.05)$ \\
+\hline
+$(12.85 \pm 0.05)$ & $(0.12 \pm 0.05)$ \\
+\hline
+$(14.00 \pm 0.05)$ & $(0.22 \pm 0.05)$ \\
+\hline
+$(15.15 \pm 0.05)$ & $(0.12 \pm 0.05)$ \\
+\hline
+$(16.00 \pm 0.05)$ & $(0.17 \pm 0.05)$ \\
+\hline
+$(17.30 \pm 0.05)$ & $(0.10 \pm 0.05)$ \\
+\hline
+$(18.40 \pm 0.05)$ & $(0.21 \pm 0.05)$ \\
+\hline
+$(19.50 \pm 0.05)$ & $(0.12 \pm 0.05)$ \\
+\hline
+$(20.50 \pm 0.05)$ & $(0.22 \pm 0.05)$ \\
+\hline
+\hline
+\end{tabular}
+\end{minipage}
+\caption{Guía cerrada y abierta respectivamente}
+\label{tab:Tablas_datos_12}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\begin{tabular}{ll}
+\hline
+x (cm) & V (V) \\
+\hline
+\hline
+$(3.65 \pm 0.05)$ & $(0.15 \pm 0.05)$ \\
+\hline
+$(4.80 \pm 0.05)$ & $(0.21 \pm 0.05)$ \\
+\hline
+$(5.80 \pm 0.05)$ & $(0.23 \pm 0.05)$ \\
+\hline
+$(6.75 \pm 0.05)$ & $(0.18 \pm 0.05)$ \\
+\hline
+$(7.30 \pm 0.05)$ & $(0.22 \pm 0.05)$ \\
+\hline
+$(8.60 \pm 0.05)$ & $(0.13 \pm 0.05)$ \\
+\hline
+$(9.70 \pm 0.05)$ & $(0.17 \pm 0.05)$ \\
+\hline
+$(10.90 \pm 0.05)$ & $(0.12 \pm 0.05)$ \\
+\hline
+$(11.70 \pm 0.05)$ & $(0.17 \pm 0.05)$ \\
+\hline
+$(12.90 \pm 0.05)$ & $(0.13 \pm 0.05)$ \\
+\hline
+$(13.90 \pm 0.05)$ & $(0.19 \pm 0.05)$ \\
+\hline
+$(15.20 \pm 0.05)$ & $(0.12 \pm 0.05)$ \\
+\hline
+$(15.80 \pm 0.05)$ & $(0.15 \pm 0.05)$ \\
+\hline
+$(17.20 \pm 0.05)$ & $(0.12 \pm 0.05)$ \\
+\hline
+$(18.40 \pm 0.05)$ & $(0.19 \pm 0.05)$ \\
+\hline
+$(19.60 \pm 0.05)$ & $(0.14 \pm 0.05)$ \\
+\hline
+\hline
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\begin{tabular}{ll}
+\hline
+x (cm) & V (V) \\
+\hline
+\hline
+$(0.50 \pm 0.05)$ & $(0.20 \pm 0.05)$ \\
+\hline
+$(1.10 \pm 0.05)$ & $(0.24 \pm 0.05)$ \\
+\hline
+$(1.75 \pm 0.05)$ & $(0.12 \pm 0.05)$ \\
+\hline
+$(2.60 \pm 0.05)$ & $(0.24 \pm 0.05)$ \\
+\hline
+$(3.10 \pm 0.05)$ & $(0.12 \pm 0.05)$ \\
+\hline
+$(4.10 \pm 0.05)$ & $(0.25 \pm 0.05)$ \\
+\hline
+$(4.85 \pm 0.05)$ & $(0.11 \pm 0.05)$ \\
+\hline
+\hline
+\end{tabular}
+\end{minipage}
+\caption{Guía adaptada y la propagación en el aire respectivamente}
+\label{tab:Tablas_datos_3_4}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\begin{tabular}{ll}
+\hline
+d (cm) & V (V) \\
+\hline
+\hline
+$(1.00 \pm 0.05)$ & $(0.48 \pm 0.05)$ \\
+\hline
+$(2.00 \pm 0.05)$ & $(0.29 \pm 0.05)$ \\
+\hline
+$(5.00 \pm 0.05)$ & $(0.23 \pm 0.05)$ \\
+\hline
+$(10.00 \pm 0.05)$ & $(0.18 \pm 0.05)$ \\
+\hline
+$(20.00 \pm 0.05)$ & $(0.15 \pm 0.05)$ \\
+\hline
+$(30.00 \pm 0.05)$ & $(0.11 \pm 0.05)$ \\
+\hline
+$(40.00 \pm 0.05)$ & $(0.08 \pm 0.05)$ \\
+\hline
+$(50.00 \pm 0.05)$ & $(0.06 \pm 0.05)$ \\
+\hline
+\hline
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\begin{tabular}{ll}
+\hline
+d (cm) & V (V) \\
+\hline
+\hline
+$(1.00 \pm 0.05)$ & $(0.37 \pm 0.05)$ \\
+\hline
+$(2.00 \pm 0.05)$ & $(0.12 \pm 0.05)$ \\
+\hline
+$(5.00 \pm 0.05)$ & $(0.10 \pm 0.05)$ \\
+\hline
+$(10.00 \pm 0.05)$ & $(0.03 \pm 0.05)$ \\
+\hline
+$(20.00 \pm 0.05)$ & $(0.01 \pm 0.05)$ \\
+\hline
+$(30.00 \pm 0.05)$ & $(0.01 \pm 0.05)$ \\
+\hline
+$(40.00 \pm 0.05)$ & $(0.00 \pm 0.05)$ \\
+\hline
+$(50.00 \pm 0.05)$ & $(0.00 \pm 0.05)$ \\
+\hline
+\hline
+\end{tabular}
+\end{minipage}
+\caption{Decaimiento con dos bocinas y sin bocinas respectivamente}
+\label{tab:Tablas_datos_5_6}
+\end{table}
+
+\FloatBarrier
+\clearpage
+\section{Relación carga-masa del electrón}
+\subsection{Introducción}
+En esta práctica, entraremos por primera vez en contacto con el mundo microscópico. Desde el colegio nos han enseñado sobre la existencia de átomos, electrones, protones, \ldots, pero nunca hemos sido capaces de observarlos de forma directa. Esta práctica es una adaptación del famoso experimento de J.J. Thomson, el cual lo llevo formalmente a descubrir el electrón en 1897 y ganar el Nobel en 1906 por su trabajo en rayos catódicos. 
+\FloatBarrier
+\subsection{Fundamento teórico}
+El fundamento teórico de este experimento se basa principalmente en el movimiento de las partículas cargadas en un campo magnético uniforme. Cuando una partícula cargada entra en un campo magnético perpendicular a su velocidad, experimenta una fuerza centrípeta (Fuerza de Lorentz) que la hace describir una trayectoria circular. La fuerza magnética que actúa sobre la partícula es:
+\begin{equation}
+\label{eq:electrodina-B}
+F=qvB=\frac{mv^2}{r}
+\end{equation}
+
+
+Para generar este campo magnétio uniforme, utilizamos un par de bobinas de Helmholtz. Estas bobinas están diseñadas para crear un campo magnético lo más uniforme posible en la región central entre ellas. La expresión del campo magnético en el centro de las bobinas es:
+\begin{equation}
+\label{eq:electrodina-Helmholtz}
+B=\frac{ \mu_0 N I}{(\frac{5}{4})^{\frac{3}{2} } a}
+\end{equation}
+siendo \(N\) el número de vueltas de las bobinas, \(I\) la corriente que las atraviesa y \(a\) el radio de las bobinas. En nuestro caso, \(N=130\) y \(a=0.15\,\mathrm{m}\).
+
+Finalmente, para determinar la relación carga-masa del electrón, necesitamos ser capaces de aportar una velocidad a los electrones, que sea perpendicular al campo B. Para ello, aplicaremos una diferencia de potencial \(V\) entre el cátodo \footnote{Para favorecer la emisión de electrones, se calienta.} y el ánodo del tubo de rayos catódicos. De esta forma, los electrones acelerarán debido a la fuerza eléctrica y alcanzarán una velocidad \(v\) dada por:
+\begin{equation}
+\label{eq:electrodina-v}
+v=\sqrt{\frac{2eV}{m}}
+\end{equation}
+
+Si juntamos las ecuaciones \eqref{eq:electrodina-B} y \eqref{eq:electrodina-v}, podemos despejar la relación carga-masa del electrón:
+\begin{equation}
+\label{eq:electrodina-qm}
+\frac{e}{m}=\frac{2V}{B^2 r^2}
+\end{equation}
+\FloatBarrier
+\subsection{Experimento}
+El experimento consiste en medir el radio de la trayectoria circular de los electrones mientras variamos la corriente que atraviesa las bobinas de Helmholtz y también la diferencia de potencial aplicada entre el cátodo y el ánodo. De esta forma, podremos calcular la relación carga-masa del electrón utilizando la ecuación \eqref{eq:electrodina-qm}. Estas trayectorias son visibles gracias a que el espacio que rodea al cátodo y el ánodo está lleno de helio, que al ser ionizado por los electrones, emite luz visible. 
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.75\linewidth]{pasted-images/exp.png}
+\caption{Dispositivo experimental}
+\label{fig:exp}
+\end{figure}
+
+\FloatBarrier
+\subsubsection{Datos experimentales}
+Una vez realizados los experimentos, se obtuvieron los siguientes datos:
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{lllll}
+\toprule
+V (V) & I (A) & r (m) & B (T) & q/m (C/kg) \\
+\midrule
+$(139.0 \pm 1.0)$ & $(0.710 \pm 0.050)$ & $(0.0555 \pm 0.0050)$ & $(5.53 \times 10^{-4} \pm 3.90 \times 10^{-5})$ & $(2.95 \times 10^{11} \pm 6.70 \times 10^{10})$ \\
+$(154.0 \pm 1.0)$ & $(0.900 \pm 0.050)$ & $(0.0535 \pm 0.0050)$ & $(7.01 \times 10^{-4} \pm 3.90 \times 10^{-5})$ & $(2.19 \times 10^{11} \pm 4.80 \times 10^{10})$ \\
+$(168.0 \pm 1.0)$ & $(1.160 \pm 0.050)$ & $(0.0515 \pm 0.0050)$ & $(9.04 \times 10^{-4} \pm 3.90 \times 10^{-5})$ & $(1.55 \times 10^{11} \pm 3.30 \times 10^{10})$ \\
+$(181.0 \pm 1.0)$ & $(1.210 \pm 0.050)$ & $(0.0500 \pm 0.0050)$ & $(9.43 \times 10^{-4} \pm 3.90 \times 10^{-5})$ & $(1.63 \times 10^{11} \pm 3.50 \times 10^{10})$ \\
+$(193.0 \pm 1.0)$ & $(1.320 \pm 0.050)$ & $(0.0460 \pm 0.0050)$ & $(1.03 \times 10^{-3} \pm 3.90 \times 10^{-5})$ & $(1.72 \times 10^{11} \pm 4.00 \times 10^{10})$ \\
+$(203.0 \pm 1.0)$ & $(1.260 \pm 0.050)$ & $(0.0500 \pm 0.0050)$ & $(9.82 \times 10^{-4} \pm 3.90 \times 10^{-5})$ & $(1.68 \times 10^{11} \pm 3.60 \times 10^{10})$ \\
+$(210.0 \pm 1.0)$ & $(1.450 \pm 0.050)$ & $(0.0435 \pm 0.0050)$ & $(1.13 \times 10^{-3} \pm 3.90 \times 10^{-5})$ & $(1.74 \times 10^{11} \pm 4.20 \times 10^{10})$ \\
+$(221.0 \pm 1.0)$ & $(1.510 \pm 0.050)$ & $(0.0430 \pm 0.0050)$ & $(1.18 \times 10^{-3} \pm 3.90 \times 10^{-5})$ & $(1.73 \times 10^{11} \pm 4.20 \times 10^{10})$ \\
+$(232.0 \pm 1.0)$ & $(1.510 \pm 0.050)$ & $(0.0430 \pm 0.0050)$ & $(1.18 \times 10^{-3} \pm 3.90 \times 10^{-5})$ & $(1.81 \times 10^{11} \pm 4.40 \times 10^{10})$ \\
+$(240.0 \pm 1.0)$ & $(1.730 \pm 0.050)$ & $(0.0385 \pm 0.0050)$ & $(1.35 \times 10^{-3} \pm 3.90 \times 10^{-5})$ & $(1.78 \times 10^{11} \pm 4.70 \times 10^{10})$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+A continuación, podemos hacer un análisis estadístico de los datos obtenidos. Considerando que todos los errores vienen dados por la instrumentación. Utilizaremos las fórmulas de la media ponderada y la incertidumbre estándar de la media para el caso en el que la incertidumbre de cada medida sea distinta. Utilizamos la media ponderada como el estimador de máxima verosimilitud si asumimos que los errores son gaussianos o independientes entre sí. \cite[p.~194]{stat}.
+
+
+Calculando la media y la desviación estándar, obtenemos que la relación carga-masa del electrón es:
+\[\frac{e}{m}=(1.77 \pm 0.13) \times 10^{11}\,\mathrm{C/kg}\]
+siendo el valor estándar aceptado:
+\[\left(\frac{e}{m}\right)_{std}=1.758820 \times 10^{11}\,\mathrm{C/kg}\]
+
+Por tanto, podemos realizar un Z-test sobre la media obtenida:
+\[Z=\frac{|\bar{x}-\mu|}{\sigma_{\bar{x}}}=\frac{|1.77 \times 10^{11}-1.758820 \times 10^{11}|}{0.13 \times 10^{11}}=0.086\]
+Que nos indica que nuestro valor está bastante cerca del valor estándar aceptado.
+\clearpage
+\subsection{Conclusiones}
+En esta práctica hemos podido observar el comportamiento de los electrones en un campo magnético uniforme, y hemos sido capaces de medir la relación carga-masa del electrón con una precisión razonable. Nuestro valor experimental de \( \frac{e}{m} = (1.77 \pm 0.13) \times 10^{11}\,\mathrm{C/kg} \) está en buen acuerdo con el valor estándar aceptado de \( 1.758820 \times 10^{11}\,\mathrm{C/kg} \).
+
+
+
+
+\bibliographystyle{alpha}
+\bibliography{sample}
+
+\end{document}

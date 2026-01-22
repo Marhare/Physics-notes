@@ -1,0 +1,17 @@
+# =====================
+# Directorios de salida
+# =====================
+$aux_dir = 'build';
+$out_dir = 'out';
+
+# =====================
+# Motor PDF
+# =====================
+$pdf_mode = 1;  # pdflatex
+
+$pdflatex = 'pdflatex -synctex=1 -interaction=nonstopmode -file-line-error';
+
+# =====================
+# Limpieza
+# =====================
+$clean_ext .= ' synctex.gz';

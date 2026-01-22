@@ -1,0 +1,97 @@
+\documentclass[a4paper,11pt]{article}
+
+% ==== PAQUETES BÁSICOS ====
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% ==== TU PAQUETE DE TEOREMAS ====
+\usepackage{uni-theorems}
+% Opcional (comentado): activa el tema/claro/oscuro y fondo de página
+% \UniUseLight    % tema claro (por defecto)
+ \UniUseDark     % tema oscuro
+ \UniPage        % aplica fondo/texto del tema
+ \UniInitFancy   % pie de página con número coloreado
+
+\UniSetHeader{M.H.R - Apuntes}{}{ \thepage}
+\UniHeadRule{0.3pt}
+
+% ==== CONFIGURACIÓN DE HIPERENLACES ====
+\hypersetup{
+  colorlinks = true,
+  linkcolor = blue,
+  citecolor = teal,
+  urlcolor = magenta
+}
+
+% ==== METADATOS ====
+\title{Electrodinámica}
+\author{Martín Alberto Häderli Revuelta}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\newpage
+\section{La ecuación de ondas inhomógenea}
+
+Comenzamos escribiendo, una vez más, las ecuaciones de Maxwell:
+\begin{alignat}{3}
+\nabla \cdot \mathbf{E} &= \frac{\rho}{\varepsilon_0} 
+&\qquad\qquad&
+\nabla \cdot \mathbf{B} = 0
+\tag{1} \\[1em]
+\nabla \times \mathbf{E} &= -\frac{\partial \mathbf{B}}{\partial t}
+&\qquad\qquad&
+\nabla \times \mathbf{B} = \mu_0 \mathbf{j} + \frac{1}{c^2}\frac{\partial \mathbf{E}}{\partial t}
+\tag{2}
+\end{alignat}
+
+Utilizando la expresión del doble rotacional:
+$$
+\nabla \times \nabla \times \vec{\mathbf{F}}=\nabla \left(\nabla \cdot \vec{\mathbf{F}}\right)-\nabla^2 \vec{\mathbf{F}}
+$$
+Obtenemos las siguientes ecuaciones de ondas:
+$$
+\nabla \times \nabla \times \mathbf{E} = -\frac{\partial \nabla \times \mathbf{B}}{\partial t}=-\frac{\partial (\mu_0 \mathbf{j} + \frac{1}{c^2}\frac{\partial \mathbf{E}}{\partial t})}{\partial t}
+$$
+$$
+\nabla \times \nabla \times \mathbf{E}=\nabla \left(\nabla \cdot \vec{\mathbf{E}}\right)-\nabla^2 \vec{\mathbf{E}}=\frac{1}{\epsilon_0} \nabla \rho - \nabla^2 \vec{\mathbf{E}}
+$$
+Finalmente:
+\begin{equation}
+\label{eq:electrodinámica-ondas}
+\nabla^2 \vec{\mathbf{E}} - \frac{1}{c^2}\frac{\partial^2 \vec{\mathbf{E}}}{\partial t^2}= \mu_0 \frac{\partial \mathbf{j}}{\partial t}+\frac{1}{\epsilon_0} \nabla \rho
+\end{equation}
+Haciendo lo mismo para el campo $\vec{\mathbf{B}}$\dots
+\begin{equation}
+\label{eq:electrodinámica-ondasB}
+\nabla^2 \vec{\mathbf{B}} -\frac{1}{c^2}\frac{\partial^2}{\partial t^2} \vec{\mathbf{B}}=-\mu_0 \nabla \times \vec{\mathbf{j}}
+\end{equation}
+\begin{thm}[Ecuación de ondas inhomógenea]
+\label{thm:electrodinámica-Ecuaci-n-de-ondas-inhom-genea}
+Los campos $\vec{\mathbf{B}}$ y $\vec{\mathbf{E}}$ cumplen con las ecuaciones de ondas inhomógeneas siguientes:
+$$
+\nabla^2 \vec{\mathbf{B}} -\frac{1}{c^2}\frac{\partial^2}{\partial t^2} \vec{\mathbf{B}}=-\mu_0 \nabla \times \vec{\mathbf{j}}
+$$
+$$
+\nabla^2 \vec{\mathbf{E}} - \frac{1}{c^2}\frac{\partial^2 \vec{\mathbf{E}}}{\partial t^2}= \mu_0 \frac{\partial \mathbf{j}}{\partial t}+\frac{1}{\epsilon_0} \nabla \rho
+$$
+\end{thm}
+No obstante, estas ecuaciones son bastante complicadas de resolver. Por tanto, intentaremos buscar una alternativa usando los potenciales $\phi$ y $\vec{A}$. Para ello, recordemos las relaciones entre los potenciales y los campos:
+\begin{equation}
+\label{eq:electrodinámica-potencial E}
+\vec{\mathbf{E}}=-\nabla \phi - \frac{\partial}{\partial t} \vec{\mathbf{A}}
+\end{equation}
+\begin{equation}
+\label{eq:electrodinámica-potencial B}
+\vec{\mathbf{B}}=\nabla \times \vec{\mathbf{A}}
+\end{equation}
+
+
+
+\end{document}

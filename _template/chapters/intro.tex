@@ -1,0 +1,47 @@
+% ===============================
+% chapters/intro.tex
+% ===============================
+% ESTE ARCHIVO ES UN CAPÍTULO.
+%
+% SÍ debes poner:
+%  - \section, \subsection, etc.
+%  - texto, ecuaciones, figuras
+%  - referencias (\cite)
+%
+% NO debes poner:
+%  - \documentclass
+%  - \usepackage
+%  - \begin{document} / \end{document}
+%  - \maketitle, \tableofcontents
+%
+% Todo eso va en main.tex
+% ===============================
+
+\section{Introducción}
+
+Texto introductorio del tema. Aquí escribes normalmente.
+
+\subsection{Motivación}
+Explica el contexto físico. Puedes usar matemáticas:
+\[
+E = \hbar \omega
+\]
+
+\subsection{Ejemplo con figura}
+Las figuras usan rutas relativas desde el proyecto:
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\linewidth]{images/example}
+  \caption{Figura de ejemplo.}
+  \label{fig:intro-example}
+\end{figure}
+
+Como se ve en la \cref{fig:intro-example}, bla bla.
+
+\subsection{Referencias}
+Puedes citar sin problema:
+\cite{griffithsQM}
+
+% ===============================
+% Fin del capítulo
+% ===============================
