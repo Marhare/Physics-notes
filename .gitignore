@@ -1,0 +1,18 @@
+# LaTeX build junk (en cualquier asignatura)
+**/build/
+
+*.aux
+*.log
+*.out
+*.toc
+*.bcf
+*.run.xml
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+
+# OS
+.DS_Store
+Thumbs.db
