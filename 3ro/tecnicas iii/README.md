@@ -1,12 +1,20 @@
-# Mathematical Techniques III
+# Experimental Techniques III
 
-Third-year course on mathematical methods for physics.
+Third-year laboratory course focused on experimental methods in physics.
 
-## Topics
-- Complex analysis
-- Fourier and Laplace transforms
-- Special functions
-- Green functions
+## Laboratories
+The course consists of three independent experimental labs:
+
+- **Electrodynamics**
+- **Optics**
+- **Quantum Physics**
+
+Each lab includes experimental setups, data acquisition, analysis, and written reports.
+
+## Contents
+- Experimental procedures
+- Data analysis and error estimation
+- Interpretation of physical results
 
 ## Status
 🚧 In progress
