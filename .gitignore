@@ -1,4 +1,4 @@
-# LaTeX build junk (en cualquier asignatura)
+# LaTeX build artifacts
 **/build/
 
 *.aux
@@ -8,6 +8,9 @@
 *.bcf
 *.run.xml
 *.synctex.gz
+*.synctex(busy)
+*.synctex(busy).gz
+*.pytxcode
 *.fls
 *.fdb_latexmk
 *.bbl
